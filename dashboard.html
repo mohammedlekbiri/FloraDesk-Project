@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FloraDesk — Overview</title>
+    <link rel="stylesheet" href="./css/output.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4" ></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+</head>
+
+<body>
+
+    <div class="app flex border-4 ">
+        <!-- ============ SIDEBAR ============ -->
+        <aside class="sidebar p-2 border-2 border-black bg-[#123B2C] w-70 pl-3 pr-3 ">
+            <div class="logoContainer p-2 flex-col ">
+                <a class="brand" href="#">
+                    <i class="icon icon-sprout brand__icon"></i>
+                    <span class="brand__name text-amber-100">
+                        <i class="fa-duotone fa-solid fa-seedling fa-rotate-by"
+                            style="--fa-primary-color: rgb(26, 114, 44); --fa-secondary-color: rgb(123, 176, 52); --fa-rotate-angle: -10deg;"></i>
+                            FloraDesk</span>
+                </a>
+                <p class="brandTagline text-xs ">NURSERY MANAGEMENT</p>
+            </div>
+
+            <nav class="nav pt-6 flex-col gap-y-2">
+                <ul class="navList flex-col gap-4">
+                    <li class="naviItem border-2 rounded-md pl-2 pr-2 text-[]"><a class="nav__link nav__link--active" href="#"><i
+                                class="icon icon-home"></i>Overview</a></li>
+                    <li class="navItem border-2 rounded-2xl"><a class="nav__link" href="#"><i class="icon icon-leaf"></i>Plant
+                            Inventory</a></li>
+                    <li class="navItem border-2 rounded-2xl"><a class="nav__link" href="#"><i class="icon icon-cloud"></i>Weather &amp;
+                            Climate</a></li>
+                    <li class="navItem border-2 rounded-2xl"><a class="nav__link" href="#"><i class="icon icon-alert"></i>Stock Alerts</a>
+                    </li>
+                    <li class="navItem border-2 rounded-2xl"><a class="nav__link" href="#"><i class="icon icon-chart"></i>Analytics</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <img class="sidebarDecor" src="images/leaf-decor.png" alt="">
+        </aside>
+
+        <!-- ============ MAIN ============ -->
+        <main class="main  w-full flex-col bg-[#FBF9F5] p-4 gap-10">
+
+            <!-- Top bar -->
+            <header class="topbar flex h-15 w-fullborder-b-2 border-amber-100 items-center justify-between pl-3.5 pr-3.5">
+                <nav class="breadcrumb flex gap-2" aria-label="Breadcrumb">
+                    <span class="breadcrumbItem">Workspace</span>
+                    <i class="icon icon-chevron-right"></i>
+                    <span class="breadcrumbCurrent">Overview</span>
+                </nav>
+                    <label class="search search--global">
+                        <i class="icon icon-search"></i>
+                        <input class="searchInput pr-5 pl-5 pt-2 pb-2 border-[#E8E2D8] border-2 bg-[#ffffff] rounded-lg" type="search" placeholder="Search plants, categories...">
+                    </label>
+            </header>
+
+            <!-- Hero -->
+            <section class="hero flex-col w-full justify-between p-4">
+                <div class="hero__text gap-1.5">
+                    <h1 class="hero__title text-3xl text-[#123B2C] font-medium">Good morning, let's grow something.</h1>
+                    <p class="hero__subtitle text-m text-[#626A67] font-[Inter]">Here's what's happening in your nursery today.</p>
+                </div>
+                <div class="hero__actions flex items-center justify-between gap-2">
+                    <div class="heroDate text-[#626A67] text-m"><i class="fa-solid fa-calendar"></i>Friday, May 23, 2025</div>
+                    <button class="btn btn--primary rounded-2xl bg-[#123B2C] text-white pl-5 pr-5 pt-3.5 pb-3.5" type="button"><i class="icon icon-plus"></i>Add New Plant</button>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats flex justify-around gap-4">
+                <article class="card stat-card border-2 justify-center items-center flex gap-4 border-[#E8E2D8] rounded-lg p-5 bg-white">
+                    <div class="stat-cardIcon p-4 bg-[#E9EEDF]  felx content-center text-lg rounded-4xl h-14 items-center"><i class="fa-solid fa-seedling "></i></div>
+                    <div class="stat-cardContent flex-col ">
+                        <h2 class="stat-card__label text-sm text-[#123B2C]">Total Plant References</h2>
+                        <p class="stat-card__value  text-4xl text-[#123B2C]">128</p>
+                        <p class="stat-card__trend text-xs text-[#326437]">+ 12 this month <i class="icon icon-trend-up"></i></p>
+                    </div>
+                </article>
+
+                <article class="card stat-card border-2 justify-center items-center flex gap-4 border-[#E8E2D8] w-8/12 rounded-lg p-5 bg-white">
+                    <div class="stat-cardIcon p-4 bg-[#E9EEDF]  felx content-center text-lg rounded-4xl h-14 items-center"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <div class="stat-cardContent flex-col ">
+                        <h2 class="stat-cardLabel text-sm text-[#123B2C]">Total Units in Stock</h2>
+                        <p class="stat-cardValue text-4xl text-[#123B2C]">4,820</p>
+                        <p class="stat-cardTrend text-xs text-[#326437]">+ 320 this week <i class="icon icon-trend-up"></i></p>
+                    </div>
+                </article>
+
+                <article class="card stat-card border-2 justify-center items-center flex gap-4 border-[#E8E2D8] w-8/12 rounded-lg p-5 bg-white">
+                    <div class="stat-cardIcon p-4 bg-[#FFF2D4]  felx content-center text-lg rounded-4xl h-14 items-center"><i class="fa-solid fa-coins"></i></div>
+                    <div class="stat-cardContent flex-col ">
+                        <h2 class="stat-cardLabel text-sm text-[#123B2C]">Inventory Value (MAD)</h2>
+                        <p class="stat-cardValue text-4xl text-[#123B2C]">86,450 <span class="stat-card__unit">DH</span></p>
+                        <p class="stat-cardTrend text-xs text-[#326437]">+5.4% this month</p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Weather + Alerts -->
+            <section class="dashboard-row flex">
+
+                <!-- Weather -->
+                <article class="card weather flex-col border-2 border-[#E8E2D8] p-4">
+                    <header class="cardHeader ">
+                        <h2 class="cardTitle"><i class="fa-solid fa-location-dot"></i>Weather in Agadir</h2>
+                    </header>
+
+                    <div class="weatherBody">
+                        <img class="weatherIcon" src="images/partly-cloudy.png" alt="Partly cloudy">
+                        <div class="weatherMain">
+                            <p class="weatherTemp">24<span class="weatherUnit">°C</span></p>
+                            <p class="weatherCondition">Partly Cloudy</p>
+                        </div>
+                        <ul class="weatherMetrics">
+                            <li class="metric">
+                                <i class="icon icon-drop"></i>
+                                <div><span class="metric__label">Humidity</span><span class="metric__value">68%</span>
+                                </div>
+                            </li>
+                            <li class="metric">
+                                <i class="icon icon-wind"></i>
+                                <div><span class="metric__label">Wind</span><span class="metric__value">18 km/h</span>
+                                </div>
+                            </li>
+                            <li class="metric">
+                                <i class="icon icon-rain"></i>
+                                <div><span class="metric__label">Precipitation</span><span class="metric__value">0
+                                        mm</span></div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="irrigationContainer">
+                        <i class="icon icon-leaf irrigation__icon"></i>
+                        <div class="irrigation__content">
+                            <h3 class="irrigation__title">Irrigation Advice</h3>
+                            <p class="irrigation__text">Weather is pleasant. Maintain regular watering in the morning.
+                            </p>
+                        </div>
+                        <i class="icon icon-chevron-right"></i>
+                    </div>
+                </article>
+
+                <!-- Stock alerts -->
+                <article class="card alerts">
+                    <header class="card__header">
+                        <h2 class="card__title"><i class="icon icon-alert icon--danger"></i>Stock Alerts</h2>
+                        <a class="card__link" href="#">View all</a>
+                    </header>
+
+                    <ul class="alerts__list">
+                        <li class="alert-item">
+                            <img class="alert-item__img" src="images/rosemary-thumb.jpg" alt="">
+                            <div class="alert-item__info">
+                                <h3 class="alert-item__name">Rosemary</h3>
+                                <p class="alert-item__latin">Rosmarinus officinalis</p>
+                            </div>
+                            <p class="alert-item__qty">Qty: <strong class="alert-item__qty-value">4 units</strong></p>
+                            <span class="badge badge--critical">Critical</span>
+                        </li>
+                        <li class="alert-item">
+                            <img class="alert-item__img" src="images/lavender-thumb.jpg" alt="">
+                            <div class="alert-item__info">
+                                <h3 class="alert-item__name">Lavender</h3>
+                                <p class="alert-item__latin">Lavandula angustifolia</p>
+                            </div>
+                            <p class="alert-item__qty">Qty: <strong class="alert-item__qty-value">3 units</strong></p>
+                            <span class="badge badge--critical">Critical</span>
+                        </li>
+                        <li class="alert-item">
+                            <img class="alert-item__img" src="images/basil-thumb.jpg" alt="">
+                            <div class="alert-item__info">
+                                <h3 class="alert-item__name">Basil</h3>
+                                <p class="alert-item__latin">Ocimum basilicum</p>
+                            </div>
+                            <p class="alert-item__qty">Qty: <strong class="alert-item__qty-value">5 units</strong></p>
+                            <span class="badge badge--critical">Critical</span>
+                        </li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- Plant inventory -->
+            <section class="card inventory">
+                <header class="inventory__header">
+                    <h2 class="inventory__title"><i class="icon icon-leaf"></i>Plant Inventory</h2>
+
+                    <div class="filters">
+                        <label class="search search--inline">
+                            <i class="icon icon-search"></i>
+                            <input class="search__input" type="search" placeholder="Search plants...">
+                        </label>
+                        <select class="select">
+                            <option>All Categories</option>
+                        </select>
+                        <select class="select">
+                            <option>All Exposures</option>
+                        </select>
+                        <select class="select">
+                            <option>All Statuses</option>
+                        </select>
+                        <select class="select">
+                            <option>Sort by: Name A-Z</option>
+                        </select>
+
+                        <div class="view-toggle">
+                            <button class="view-toggle__btn view-toggle__btn--active" type="button"
+                                aria-label="Grid view"><i class="icon icon-grid"></i></button>
+                            <button class="view-toggle__btn" type="button" aria-label="List view"><i
+                                    class="icon icon-list"></i></button>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="plant-grid grid-cols-3">
+
+                    <article class="plant-card border-4 border-gray-800 bg-amber-200">
+                        <img class="plant-card__img" src="images/monstera.jpg" alt="Monstera Deliciosa">
+                        <div class="plant-card__body">
+                            <h3 class="plant-card__name">Monstera Deliciosa</h3>
+                            <p class="plant-card__latin">Monstera deliciosa</p>
+                            <span class="tag">Indoor Plant</span>
+
+                            <dl class="plant-card__info">
+                                <div class="info-row">
+                                    <i class="icon icon-calendar"></i>
+                                    <div>
+                                        <dt class="info-row__label">Qty in Stock</dt>
+                                        <dd class="info-row__value">12 units</dd>
+                                    </div>
+                                </div>
+                                <div class="info-row">
+                                    <i class="icon icon-file"></i>
+                                    <div>
+                                        <dt class="info-row__label">Price / Unit</dt>
+                                        <dd class="info-row__value">95 DH</dd>
+                                    </div>
+                                </div>
+                            </dl>
+
+                            <span class="status status--ok">In Stock</span>
+
+                            <div class="plant-card__actions">
+                                <button class="btn-icon" type="button" aria-label="Edit"><i
+                                        class="icon icon-edit"></i></button>
+                                <button class="btn-icon" type="button" aria-label="Delete"><i
+                                        class="icon icon-trash"></i></button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="plant-card">
+                        <img class="plant-card__img" src="images/rosemary.jpg" alt="Rosemary">
+                        <div class="plant-card__body">
+                            <h3 class="plant-card__name">Rosemary</h3>
+                            <p class="plant-card__latin">Rosmarinus officinalis</p>
+                            <span class="tag">Aromatic</span>
+
+                            <dl class="plant-card__info">
+                                <div class="info-row">
+                                    <i class="icon icon-calendar"></i>
+                                    <div>
+                                        <dt class="info-row__label">Qty in Stock</dt>
+                                        <dd class="info-row__value info-row__value--critical">4 units</dd>
+                                    </div>
+                                </div>
+                                <div class="info-row">
+                                    <i class="icon icon-file"></i>
+                                    <div>
+                                        <dt class="info-row__label">Price / Unit</dt>
+                                        <dd class="info-row__value">15 DH</dd>
+                                    </div>
+                                </div>
+                            </dl>
+
+                            <span class="status status--critical">Critical</span>
+
+                            <div class="plant-card__actions">
+                                <button class="btn-icon" type="button" aria-label="Edit"><i
+                                        class="icon icon-edit"></i></button>
+                                <button class="btn-icon" type="button" aria-label="Delete"><i
+                                        class="icon icon-trash"></i></button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="plant-card">
+                        <img class="plant-card__img" src="images/ficus.jpg" alt="Ficus Lyrata">
+                        <div class="plant-card__body">
+                            <h3 class="plant-card__name">Ficus Lyrata</h3>
+                            <p class="plant-card__latin">Ficus lyrata</p>
+                            <span class="tag">Indoor Plant</span>
+
+                            <dl class="plant-card__info">
+                                <div class="info-row">
+                                    <i class="icon icon-calendar"></i>
+                                    <div>
+                                        <dt class="info-row__label">Qty in Stock</dt>
+                                        <dd class="info-row__value">18 units</dd>
+                                    </div>
+                                </div>
+                                <div class="info-row">
+                                    <i class="icon icon-file"></i>
+                                    <div>
+                                        <dt class="info-row__label">Price / Unit</dt>
+                                        <dd class="info-row__value">120 DH</dd>
+                                    </div>
+                                </div>
+                            </dl>
+
+                            <span class="status status--ok">In Stock</span>
+
+                            <div class="plant-card__actions">
+                                <button class="btn-icon" type="button" aria-label="Edit"><i
+                                        class="icon icon-edit"></i></button>
+                                <button class="btn-icon" type="button" aria-label="Delete"><i
+                                        class="icon icon-trash"></i></button>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <footer class="inventory__footer">
+                    <button class="btn btn--outline" type="button">View all plants <i
+                            class="icon icon-chevron-down"></i></button>
+                </footer>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+
+</html>
