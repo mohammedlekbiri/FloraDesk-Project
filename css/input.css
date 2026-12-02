@@ -3,19 +3,19 @@
 
 @import "tailwindcss";
 
-:root {
+@theme {
     /* colors */
-    --primary-color : #123B2C;
-    --secondary-color : #E9EEDF;
-    --bg-color : #FBF9F5;
-    --white-color : #ffffff;
-    --grey-color : #626A67;
-    --border-color : #E8E2D8;
-    --red-color : #B42318;
-    --lred-color : #FCECE8;
+    --primary-color: #123B2C;
+    --secondary-color: #E9EEDF;
+    --bg-color: #FBF9F5;
+    --white-color: #ffffff;
+    --grey-color: #626A67;
+    --border-color: #E8E2D8;
+    --red-coloro: #B42318;
+    --lred-color: #FCECE8;
 
     /* fonts */
 
     --font-sans: "Manrope", sans-serif;
-    --primary-font : "Inter",
+    --primary-font: "Inter", sans-serif;
 }
