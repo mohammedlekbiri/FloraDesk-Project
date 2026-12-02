@@ -5,10 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>FloraDesk — Overview</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="./js/Main.js" type="module"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
 </head>
 
@@ -42,14 +41,6 @@
                     <li class="navItem">
                         <a class="nav__link flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white"
                             href="#"><i class="fa-solid fa-cloud-sun w-5 text-center"></i>Weather &amp; Climate</a>
-                    </li>
-                    <li class="navItem">
-                        <a class="nav__link flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white"
-                            href="#"><i class="fa-solid fa-triangle-exclamation w-5 text-center"></i>Stock Alerts</a>
-                    </li>
-                    <li class="navItem">
-                        <a class="nav__link flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white"
-                            href="#"><i class="fa-solid fa-chart-line w-5 text-center"></i>Analytics</a>
                     </li>
                 </ul>
             </nav>
@@ -128,27 +119,27 @@
                 <!-- Weather -->
                 <article class="card weather flex flex-col gap-4 rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-sm">
                     <header class="cardHeader flex items-center justify-between">
-                        <h2 class="cardTitle flex items-center gap-2 text-lg font-semibold"><i class="fa-solid fa-location-dot text-[#326437]"></i>Weather in Agadir</h2>
+                        <h2 class="cardTitle flex items-center gap-2 text-lg font-semibold"><i class="fa-solid fa-location-dot text-[#326437]"></i>Weather in <span id="geoLocation">Agadir</span></h2>
                     </header>
 
                     <div class="weatherBody flex flex-1 flex-wrap items-center gap-5">
                         <img class="weatherIcon size-18 shrink-0 object-contain" src="images/partly-cloudy.png" alt="Partly cloudy">
                         <div class="weatherMain shrink-0">
-                            <p class="weatherTemp text-6xl leading-none font-semibold tracking-tighter text-[#123B2C]">24<span class="weatherUnit ml-0.5 text-xl font-medium text-[#626A67]">°C</span></p>
-                            <p class="weatherCondition mt-1.5 text-sm text-[#626A67]">Partly Cloudy</p>
+                            <p class="weatherTemp text-6xl leading-none font-semibold tracking-tighter text-[#123B2C]" id="geoWeatherTemp">24<span class="weatherUnit ml-0.5 text-xl font-medium text-[#626A67]">°C</span></p>
+                            <p class="weatherCondition mt-1.5 text-sm text-[#626A67]" id="geoWeatherCondition">Partly Cloudy</p>
                         </div>
                         <ul class="weatherMetrics ml-auto flex min-w-44 flex-col gap-2 border-l border-[#E8E2D8] pl-5 max-md:ml-0 max-md:w-full max-md:border-l-0 max-md:pl-0">
                             <li class="metric flex items-center gap-2.5">
                                 <i class="fa-solid fa-droplet w-4 text-center text-sm text-[#326437]"></i>
-                                <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span class="metricLabel text-sm text-[#626A67]">Humidity</span><span class="metricValue text-sm font-semibold">68%</span></div>
+                                <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span class="metricLabel text-sm text-[#626A67]">Humidity</span><span class="metricValue text-sm font-semibold" id="geoWeatherHumidity">68%</span></div>
                             </li>
                             <li class="metric flex items-center gap-2.5">
                                 <i class="fa-solid fa-wind w-4 text-center text-sm text-[#326437]"></i>
-                                <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span class="metricLabel text-sm text-[#626A67]">Wind</span><span class="metricValue text-sm font-semibold">18 km/h</span></div>
+                                <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span class="metricLabel text-sm text-[#626A67]">Wind</span><span class="metricValue text-sm font-semibold" id="geoWeatherWind">18 km/h</span></div>
                             </li>
                             <li class="metric flex items-center gap-2.5">
                                 <i class="fa-solid fa-cloud-rain w-4 text-center text-sm text-[#326437]"></i>
-                                <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span class="metricLabel text-sm text-[#626A67]">Precipitation</span><span class="metricValue text-sm font-semibold">0 mm</span></div>
+                                <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span class="metricLabel text-sm text-[#626A67]">Precipitation</span><span class="metricValue text-sm font-semibold" id="geoWeatherRain">0 mm</span></div>
                             </li>
                         </ul>
                     </div>
@@ -157,7 +148,7 @@
                         <i class="fa-solid fa-leaf irrigationIcon grid size-9 shrink-0 place-items-center rounded-full bg-white text-[#326437]"></i>
                         <div class="irrigationContent flex-1">
                             <h3 class="irrigationTitle text-sm font-semibold">Irrigation Advice</h3>
-                            <p class="irrigationText mt-0.5 text-sm leading-snug text-[#626A67]">Weather is pleasant. Maintain regular watering in the morning.</p>
+                            <p class="irrigationText mt-0.5 text-sm leading-snug text-[#626A67]" id="geoIrriAdvice">Weather is pleasant. Maintain regular watering in the morning.</p>
                         </div>
                         <i class="fa-solid fa-chevron-right text-xs text-[#626A67]"></i>
                     </div>
@@ -170,7 +161,7 @@
                         <a class="cardLink text-sm font-medium text-[#326437] hover:underline" href="#">View all</a>
                     </header>
 
-                    <ul class="alertsList flex flex-col gap-2.5 pt-3">
+                    <ul class="alertsList flex flex-col gap-2.5 pt-3" id="stockAlertContainer">
                         <li class="alert-item flex items-center gap-3.5 rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5">
                             <img class="alert-item__img size-11 shrink-0 rounded-lg bg-[#E9EEDF] object-cover" src="images/rosemary-thumb.jpg" alt="">
                             <div class="alert-item__info min-w-0 flex-1">
@@ -178,24 +169,6 @@
                                 <p class="alert-item__latin text-xs text-[#626A67] italic">Rosmarinus officinalis</p>
                             </div>
                             <p class="alert-item__qty text-sm whitespace-nowrap text-[#626A67]">Qty: <strong class="alert-item__qty-value font-semibold text-[#123B2C]">4 units</strong></p>
-                            <span class="badge badge--critical inline-flex items-center gap-1.5 rounded-full bg-[#FDECEA] px-2.5 py-0.5 text-xs font-semibold text-[#B42318]"><span class="size-1.5 rounded-full bg-current"></span>Critical</span>
-                        </li>
-                        <li class="alert-item flex items-center gap-3.5 rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5">
-                            <img class="alert-item__img size-11 shrink-0 rounded-lg bg-[#E9EEDF] object-cover" src="images/lavender-thumb.jpg" alt="">
-                            <div class="alert-item__info min-w-0 flex-1">
-                                <h3 class="alert-item__name text-sm font-semibold">Lavender</h3>
-                                <p class="alert-item__latin text-xs text-[#626A67] italic">Lavandula angustifolia</p>
-                            </div>
-                            <p class="alert-item__qty text-sm whitespace-nowrap text-[#626A67]">Qty: <strong class="alert-item__qty-value font-semibold text-[#123B2C]">3 units</strong></p>
-                            <span class="badge badge--critical inline-flex items-center gap-1.5 rounded-full bg-[#FDECEA] px-2.5 py-0.5 text-xs font-semibold text-[#B42318]"><span class="size-1.5 rounded-full bg-current"></span>Critical</span>
-                        </li>
-                        <li class="alert-item flex items-center gap-3.5 rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5">
-                            <img class="alert-item__img size-11 shrink-0 rounded-lg bg-[#E9EEDF] object-cover" src="images/basil-thumb.jpg" alt="">
-                            <div class="alert-item__info min-w-0 flex-1">
-                                <h3 class="alert-item__name text-sm font-semibold">Basil</h3>
-                                <p class="alert-item__latin text-xs text-[#626A67] italic">Ocimum basilicum</p>
-                            </div>
-                            <p class="alert-item__qty text-sm whitespace-nowrap text-[#626A67]">Qty: <strong class="alert-item__qty-value font-semibold text-[#123B2C]">5 units</strong></p>
                             <span class="badge badge--critical inline-flex items-center gap-1.5 rounded-full bg-[#FDECEA] px-2.5 py-0.5 text-xs font-semibold text-[#B42318]"><span class="size-1.5 rounded-full bg-current"></span>Critical</span>
                         </li>
                     </ul>
@@ -207,36 +180,34 @@
                 <header class="inventory__header mb-5 flex flex-wrap items-center justify-between gap-4">
                     <h2 class="inventory__title flex items-center gap-2 text-2xl font-medium"><i class="fa-solid fa-leaf text-[#326437]"></i>Plant Inventory</h2>
 
-                    <div class="filters flex flex-wrap items-center gap-2.5">
+                    <div class="filters flex flex-wrap items-center gap-2.5" id="dashFilters">
                         <label class="search search--inline relative block">
                             <i class="fa-solid fa-magnifying-glass pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-[#626A67]"></i>
                             <input
                                 class="searchInput w-full rounded-xl border border-[#E8E2D8] bg-white py-2.5 pr-4 pl-10 text-sm placeholder:text-[#9AA19D] focus:border-[#326437] focus:ring-4 focus:ring-[#326437]/15 focus:outline-none sm:w-52"
-                                type="search" placeholder="Search plants...">
+                                type="search" placeholder="Search plants..." id="dashPlantSearchInput">
                         </label>
-                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15">
-                            <option>All Categories</option>
+                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15" id="dashCategorieFilter">
+                            <option> Categories</option>
                         </select>
-                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15">
-                            <option>All Exposures</option>
+                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15" id="dashExposureFilter">
+                            <option> Exposures</option>
                         </select>
-                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15">
-                            <option>All Statuses</option>
+                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15" id="dashWateringFilter">
+                            <option>Watering</option>
                         </select>
-                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15">
+                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15" id="dashStockFilter">
+                            <option>Stock</option>
+                        </select>
+                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15" id="dashSortFilter">
                             <option>Sort by: Name A-Z</option>
                         </select>
-
-                        <div class="view-toggle inline-flex overflow-hidden rounded-xl border border-[#E8E2D8]">
-                            <button class="view-toggle__btn view-toggle__btn--active grid size-10 cursor-pointer place-items-center bg-[#123B2C] text-white" type="button" aria-label="Grid view"><i class="fa-solid fa-table-cells-large text-sm"></i></button>
-                            <button class="view-toggle__btn grid size-10 cursor-pointer place-items-center border-l border-[#E8E2D8] bg-white text-[#626A67] hover:text-[#123B2C]" type="button" aria-label="List view"><i class="fa-solid fa-list text-sm"></i></button>
-                        </div>
                     </div>
                 </header>
 
-                <div class="plant-grid grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+                <div class="plant-grid grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3" id="dashPlantsContainer">
 
-                    <article class="plant-card flex flex-col overflow-hidden rounded-2xl border border-[#E8E2D8] bg-white transition hover:border-[#CFC8BA] hover:shadow-md">
+                    <article class="plantCard flex flex-col overflow-hidden rounded-2xl border border-[#E8E2D8] bg-white transition hover:border-[#CFC8BA] hover:shadow-md" >
                         <img class="plant-card__img h-44 w-full bg-[#E9EEDF] object-cover" src="images/monstera.jpg" alt="Monstera Deliciosa">
                         <div class="plant-card__body relative flex flex-1 flex-col gap-2 p-4 pb-5">
                             <h3 class="plant-card__name text-lg font-semibold">Monstera Deliciosa</h3>
@@ -256,72 +227,6 @@
                                     <div>
                                         <dt class="info-row__label text-xs text-[#626A67]">Price / Unit</dt>
                                         <dd class="info-row__value mt-0.5 text-sm font-semibold">95 DH</dd>
-                                    </div>
-                                </div>
-                            </dl>
-
-                            <span class="status status--ok inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E4F1DF] px-2.5 py-0.5 text-xs font-semibold text-[#326437]"><span class="size-1.5 rounded-full bg-current"></span>In Stock</span>
-
-                            <div class="plant-card__actions absolute right-4 bottom-4 flex gap-1.5">
-                                <button class="btn-icon grid size-8 cursor-pointer place-items-center rounded-lg border border-[#E8E2D8] bg-white text-sm text-[#626A67] transition hover:border-[#326437] hover:text-[#123B2C]" type="button" aria-label="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button class="btn-icon grid size-8 cursor-pointer place-items-center rounded-lg border border-[#E8E2D8] bg-white text-sm text-[#626A67] transition hover:border-[#B42318] hover:bg-[#FDECEA] hover:text-[#B42318]" type="button" aria-label="Delete"><i class="fa-solid fa-trash"></i></button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="plant-card flex flex-col overflow-hidden rounded-2xl border border-[#E8E2D8] bg-white transition hover:border-[#CFC8BA] hover:shadow-md">
-                        <img class="plant-card__img h-44 w-full bg-[#E9EEDF] object-cover" src="images/rosemary.jpg" alt="Rosemary">
-                        <div class="plant-card__body relative flex flex-1 flex-col gap-2 p-4 pb-5">
-                            <h3 class="plant-card__name text-lg font-semibold">Rosemary</h3>
-                            <p class="plant-card__latin -mt-1 text-sm text-[#626A67] italic">Rosmarinus officinalis</p>
-                            <span class="tag w-fit rounded-full bg-[#E9EEDF] px-2.5 py-0.5 text-xs font-medium text-[#326437]">Aromatic</span>
-
-                            <dl class="plant-card__info my-2 grid grid-cols-2 gap-3 border-y border-[#E8E2D8] py-3">
-                                <div class="info-row flex items-start gap-2.5">
-                                    <i class="fa-solid fa-boxes-stacked mt-1 text-sm text-[#326437]"></i>
-                                    <div>
-                                        <dt class="info-row__label text-xs text-[#626A67]">Qty in Stock</dt>
-                                        <dd class="info-row__value info-row__value--critical mt-0.5 text-sm font-semibold text-[#B42318]">4 units</dd>
-                                    </div>
-                                </div>
-                                <div class="info-row flex items-start gap-2.5">
-                                    <i class="fa-solid fa-tag mt-1 text-sm text-[#326437]"></i>
-                                    <div>
-                                        <dt class="info-row__label text-xs text-[#626A67]">Price / Unit</dt>
-                                        <dd class="info-row__value mt-0.5 text-sm font-semibold">15 DH</dd>
-                                    </div>
-                                </div>
-                            </dl>
-
-                            <span class="status status--critical inline-flex w-fit items-center gap-1.5 rounded-full bg-[#FDECEA] px-2.5 py-0.5 text-xs font-semibold text-[#B42318]"><span class="size-1.5 rounded-full bg-current"></span>Critical</span>
-
-                            <div class="plant-card__actions absolute right-4 bottom-4 flex gap-1.5">
-                                <button class="btn-icon grid size-8 cursor-pointer place-items-center rounded-lg border border-[#E8E2D8] bg-white text-sm text-[#626A67] transition hover:border-[#326437] hover:text-[#123B2C]" type="button" aria-label="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button class="btn-icon grid size-8 cursor-pointer place-items-center rounded-lg border border-[#E8E2D8] bg-white text-sm text-[#626A67] transition hover:border-[#B42318] hover:bg-[#FDECEA] hover:text-[#B42318]" type="button" aria-label="Delete"><i class="fa-solid fa-trash"></i></button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="plant-card flex flex-col overflow-hidden rounded-2xl border border-[#E8E2D8] bg-white transition hover:border-[#CFC8BA] hover:shadow-md">
-                        <img class="plant-card__img h-44 w-full bg-[#E9EEDF] object-cover" src="images/ficus.jpg" alt="Ficus Lyrata">
-                        <div class="plant-card__body relative flex flex-1 flex-col gap-2 p-4 pb-5">
-                            <h3 class="plant-card__name text-lg font-semibold">Ficus Lyrata</h3>
-                            <p class="plant-card__latin -mt-1 text-sm text-[#626A67] italic">Ficus lyrata</p>
-                            <span class="tag w-fit rounded-full bg-[#E9EEDF] px-2.5 py-0.5 text-xs font-medium text-[#326437]">Indoor Plant</span>
-
-                            <dl class="plant-card__info my-2 grid grid-cols-2 gap-3 border-y border-[#E8E2D8] py-3">
-                                <div class="info-row flex items-start gap-2.5">
-                                    <i class="fa-solid fa-boxes-stacked mt-1 text-sm text-[#326437]"></i>
-                                    <div>
-                                        <dt class="info-row__label text-xs text-[#626A67]">Qty in Stock</dt>
-                                        <dd class="info-row__value mt-0.5 text-sm font-semibold">18 units</dd>
-                                    </div>
-                                </div>
-                                <div class="info-row flex items-start gap-2.5">
-                                    <i class="fa-solid fa-tag mt-1 text-sm text-[#326437]"></i>
-                                    <div>
-                                        <dt class="info-row__label text-xs text-[#626A67]">Price / Unit</dt>
-                                        <dd class="info-row__value mt-0.5 text-sm font-semibold">120 DH</dd>
                                     </div>
                                 </div>
                             </dl>

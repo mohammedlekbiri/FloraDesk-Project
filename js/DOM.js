@@ -3,3 +3,32 @@ export const heroAddPlantBtn = document.querySelector("#heroAddPlantBtn");
 export const totalPlantRefs = document.querySelector("#totalPlantRefs");
 export const totalStockUnits = document.querySelector("#totalStockUnits");
 export const totalMoney = document.querySelector("#totalMoney");
+export const geoLocation = document.querySelector("#geoLocation");
+export const geoWeatherTemp = document.querySelector("#geoWeatherTemp");
+export const geoWeatherCondition = document.querySelector("#geoWeatherCondition");
+export const geoWeatherHumidity = document.querySelector("#geoWeatherHumidity");
+export const geoWeatherWind = document.querySelector("#geoWeatherWind");
+export const geoWeatherRain = document.querySelector("#geoWeatherRain");
+export const geoIrriAdvice = document.querySelector("#geoIrriAdvice");
+export const stockAlertContainer = document.querySelector("#stockAlertContainer");
+export const dashPlantSearchInput = document.querySelector("#dashPlantSearchInput");
+export const dashFilters = document.querySelector("#dashFilters");
+export const dashExposureFilter = document.querySelector("#dashExposureFilter");
+export const dashCategorieFilter = document.querySelector("#dashCategorieFilter");
+export const dashWateringFilter = document.querySelector("#dashWateringFilter");
+export const dashStockFilter = document.querySelector("#dashStockFilter");
+export const dashSortFilter = document.querySelector("#dashSortFilter");
+export const dashPlantsContainer = document.querySelector("#dashPlantsContainer");
+export const dashPlantsItem = document.querySelector("#dashStockFilter");
+// export const dashStockFilter = document.querySelector("#dashStockFilter");
+// export const dashStockFilter = document.querySelector("#dashStockFilter");
+// export const dashStockFilter = document.querySelector("#dashStockFilter");
+// export const dashStockFilter = document.querySelector("#dashStockFilter");
+// export const dashStockFilter = document.querySelector("#dashStockFilter");
+// export const dashStockFilter = document.querySelector("#dashStockFilter");
+// export const dashStockFilter = document.querySelector("#dashStockFilter");
+
+
+
+
+
