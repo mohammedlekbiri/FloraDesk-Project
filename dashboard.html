@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="./js/Main.js" type="module"></script>
+    <script src="./js/API.js" type="module"></script>
+    <script src="./js/DOM.js" type="module"></script>
+    <script src="./js/UI.js" type="module"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
 </head>
 
@@ -16,7 +19,8 @@
     <div class="app flex min-h-screen max-lg:flex-col">
 
         <!-- ============ SIDEBAR ============ -->
-        <aside class="sidebar relative flex w-64 shrink-0 flex-col overflow-hidden bg-[#123B2C] px-4 py-6 text-white lg:sticky lg:top-0 lg:h-screen max-lg:w-full">
+        <aside
+            class="sidebar relative flex w-64 shrink-0 flex-col overflow-hidden bg-[#123B2C] px-4 py-6 text-white lg:sticky lg:top-0 lg:h-screen max-lg:w-full">
             <div class="logoContainer px-2">
                 <a class="brand inline-flex items-center" href="#">
                     <span class="brand__name flex items-center gap-2 text-3xl font-semibold tracking-tight">
@@ -52,15 +56,115 @@
         <!-- ============ MAIN ============ -->
         <main class="main flex min-w-0 flex-1 flex-col gap-6 bg-[#FBF9F5] px-8 py-6 max-sm:px-4">
 
+            <!-- dialog modal -->
+            <dialog id="addPlantDialog" class="plant-dialog m-auto p-4 border-[#E8E2D8] border-2 rounded-2xl">
+                <form id="addPlantForm" method="dialog" class="plant-form">
+                    <!-- Dialog Header -->
+                    <div class="dialog-header">
+                        <div>
+                            <h2>Add New Plant</h2>
+                            <p>Enter the botanical and inventory details for this reference.</p>
+                        </div>
+                        <button type="button" id="closeDialogBtn" class="close-btn"
+                            aria-label="Close modal">&times;</button>
+                    </div>
+
+                    <!-- Form Fields -->
+                    <div class="dialog-body">
+                        <!-- 1. name & 2. scientificName -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="plantName">Plant Name *</label>
+                                <input type="text" id="plantName" name="name" placeholder="e.g., Pétunia Retombant"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="scientificName">Scientific Name *</label>
+                                <input type="text" id="scientificName" name="scientificName"
+                                    placeholder="e.g., Petunia hybrida" required>
+                            </div>
+                        </div>
+
+                        <!-- 3. category & 4. exposition -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">Category *</label>
+                                <select id="category" name="category" required>
+                                    <option value="" disabled selected>Select category...</option>
+                                    <option value="Plante ornementale">Plante ornementale</option>
+                                    <option value="Aromatique">Aromatique</option>
+                                    <option value="Succulente">Succulente</option>
+                                    <option value="Arbuste">Arbuste</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="exposure">Exposure *</label>
+                                <select id="exposure" name="exposition" required>
+                                    <option value="" disabled selected>Select exposure...</option>
+                                    <option value="Plein soleil">Plein soleil</option>
+                                    <option value="Mi-ombre">Mi-ombre</option>
+                                    <option value="Ombre">Ombre</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- 5. watering & 6. quantity -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="irrigation">Irrigation *</label>
+                                <select id="irrigation" name="watering" required>
+                                    <option value="" disabled selected>Select watering level...</option>
+                                    <option value="Fréquent">Fréquent</option>
+                                    <option value="Modéré">Modéré</option>
+                                    <option value="Faible">Faible</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="quantity">Quantity in Stock *</label>
+                                <input type="number" id="quantity" name="quantity" min="0" step="1"
+                                    placeholder="e.g., 50" required>
+                            </div>
+                        </div>
+
+                        <!-- 7. price & 8. image -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pricePerUnit">Price / Unit (DH) *</label>
+                                <input type="number" id="pricePerUnit" name="price" min="0" step="0.01"
+                                    placeholder="e.g., 81" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="plantImage">Plant Image <span class="optional-tag">(Optional)</span></label>
+                                <input type="file" id="plantImage" name="image" accept="image/*" class="file-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dialog Footer -->
+                    <div class="dialog-footer">
+                        <button type="button" id="cancelDialogBtn" class="btn-secondary">Cancel</button>
+                        <button type="submit" id="confirmAddPlant" class="btn-primary">+ Add New Plant</button>
+                    </div>
+                </form>
+            </dialog>
+
+
+
             <!-- Top bar -->
-            <header class="topbar flex items-center justify-between gap-3 border-b border-[#E8E2D8] pb-3 max-sm:flex-col max-sm:items-stretch">
+            <header
+                class="topbar flex items-center justify-between gap-3 border-b border-[#E8E2D8] pb-3 max-sm:flex-col max-sm:items-stretch">
                 <nav class="breadcrumb flex items-center gap-2 text-sm text-[#626A67]" aria-label="Breadcrumb">
                     <span class="breadcrumbItem">Workspace</span>
                     <i class="fa-solid fa-chevron-right text-[0.65rem]"></i>
                     <span class="breadcrumbCurrent font-semibold text-[#123B2C]">Overview</span>
                 </nav>
                 <label class="search relative block">
-                    <i class="fa-solid fa-magnifying-glass pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-[#626A67]"></i>
+                    <i
+                        class="fa-solid fa-magnifying-glass pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-[#626A67]"></i>
                     <input
                         class="searchInput w-full rounded-xl border border-[#E8E2D8] bg-white py-2.5 pr-4 pl-10 text-sm placeholder:text-[#9AA19D] focus:border-[#326437] focus:ring-4 focus:ring-[#326437]/15 focus:outline-none sm:w-72"
                         type="search" placeholder="Search plants, categories...">
@@ -70,8 +174,10 @@
             <!-- Hero -->
             <section class="hero flex flex-wrap items-end justify-between gap-4 py-2">
                 <div class="hero__text">
-                    <h1 class="hero__title text-3xl leading-tight font-medium tracking-tight text-[#123B2C]">Good morning, let's grow something.</h1>
-                    <p class="hero__subtitle mt-1.5 text-base text-[#626A67]">Here's what's happening in your nursery today.</p>
+                    <h1 class="hero__title text-3xl leading-tight font-medium tracking-tight text-[#123B2C]">Good
+                        morning, let's grow something.</h1>
+                    <p class="hero__subtitle mt-1.5 text-base text-[#626A67]">Here's what's happening in your nursery
+                        today.</p>
                 </div>
                 <div class="hero__actions flex items-center gap-5 max-sm:w-full max-sm:justify-between">
                     <div class="heroDate flex items-center gap-2 text-sm text-[#626A67]" id="heroCurrentDate">
@@ -79,35 +185,55 @@
                     </div>
                     <button
                         class="btn btn--primary inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#123B2C] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0C2A1F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7BB034]"
-                        id="heroAddPlantBtn" type="button"><i class="fa-solid fa-plus text-xs"></i>Add New Plant</button>
+                        id="heroAddPlantBtn" type="button" command="show-modal" commandfor="my-dialog"><i
+                            class="fa-solid fa-plus text-xs"></i>Add New
+                        Plant</button>
                 </div>
             </section>
 
             <!-- Stats -->
             <section class="stats grid grid-cols-1 gap-4 md:grid-cols-3">
-                <article class="card stat-card flex items-center gap-4 rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-sm">
-                    <div class="stat-card__icon grid size-14 shrink-0 place-items-center rounded-full bg-[#E9EEDF] text-lg text-[#326437]"><i class="fa-solid fa-seedling"></i></div>
+                <article
+                    class="card stat-card flex items-center gap-4 rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-sm">
+                    <div
+                        class="stat-card__icon grid size-14 shrink-0 place-items-center rounded-full bg-[#E9EEDF] text-lg text-[#326437]">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
                     <div class="stat-card__content flex flex-col gap-0.5">
                         <h2 class="stat-card__label text-sm font-medium text-[#626A67]">Total Plant References</h2>
-                        <p class="stat-card__value text-4xl leading-tight font-semibold tracking-tight text-[#123B2C]" id="totalPlantRefs">128</p>
-                        <p class="stat-card__trend text-xs font-medium text-[#326437]">+ 12 this month <i class="fa-solid fa-arrow-trend-up ml-1"></i></p>
+                        <p class="stat-card__value text-4xl leading-tight font-semibold tracking-tight text-[#123B2C]"
+                            id="totalPlantRefs">128</p>
+                        <p class="stat-card__trend text-xs font-medium text-[#326437]">+ 12 this month <i
+                                class="fa-solid fa-arrow-trend-up ml-1"></i></p>
                     </div>
                 </article>
 
-                <article class="card stat-card flex items-center gap-4 rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-sm">
-                    <div class="stat-card__icon grid size-14 shrink-0 place-items-center rounded-full bg-[#E9EEDF] text-lg text-[#326437]"><i class="fa-solid fa-boxes-stacked"></i></div>
+                <article
+                    class="card stat-card flex items-center gap-4 rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-sm">
+                    <div
+                        class="stat-card__icon grid size-14 shrink-0 place-items-center rounded-full bg-[#E9EEDF] text-lg text-[#326437]">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
                     <div class="stat-card__content flex flex-col gap-0.5">
                         <h2 class="stat-card__label text-sm font-medium text-[#626A67]">Total Units in Stock</h2>
-                        <p class="stat-card__value text-4xl leading-tight font-semibold tracking-tight text-[#123B2C]" id="totalStockUnits">4,820</p>
-                        <p class="stat-card__trend text-xs font-medium text-[#326437]">+ 320 this week <i class="fa-solid fa-arrow-trend-up ml-1"></i></p>
+                        <p class="stat-card__value text-4xl leading-tight font-semibold tracking-tight text-[#123B2C]"
+                            id="totalStockUnits">4,820</p>
+                        <p class="stat-card__trend text-xs font-medium text-[#326437]">+ 320 this week <i
+                                class="fa-solid fa-arrow-trend-up ml-1"></i></p>
                     </div>
                 </article>
 
-                <article class="card stat-card flex items-center gap-4 rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-sm">
-                    <div class="stat-card__icon grid size-14 shrink-0 place-items-center rounded-full bg-[#FFF2D4] text-lg text-[#8A5A00]"><i class="fa-solid fa-coins"></i></div>
+                <article
+                    class="card stat-card flex items-center gap-4 rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-sm">
+                    <div
+                        class="stat-card__icon grid size-14 shrink-0 place-items-center rounded-full bg-[#FFF2D4] text-lg text-[#8A5A00]">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
                     <div class="stat-card__content flex flex-col gap-0.5">
                         <h2 class="stat-card__label text-sm font-medium text-[#626A67]">Inventory Value (MAD)</h2>
-                        <p class="stat-card__value text-4xl leading-tight font-semibold tracking-tight text-[#123B2C]" id="totalMoney">86,450 <span class="stat-card__unit ml-0.5 text-base font-medium text-[#626A67]">DH</span></p>
+                        <p class="stat-card__value text-4xl leading-tight font-semibold tracking-tight text-[#123B2C]"
+                            id="totalMoney">86,450 <span
+                                class="stat-card__unit ml-0.5 text-base font-medium text-[#626A67]">DH</span></p>
                         <p class="stat-card__trend text-xs font-medium text-[#326437]">+5.4% this month</p>
                     </div>
                 </article>
@@ -117,38 +243,56 @@
             <section class="dashboard-row grid grid-cols-1 items-stretch gap-4 xl:grid-cols-2">
 
                 <!-- Weather -->
-                <article class="card weather flex flex-col gap-4 rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-sm">
+                <article
+                    class="weatherCard flex flex-col gap-4 rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-sm">
                     <header class="cardHeader flex items-center justify-between">
-                        <h2 class="cardTitle flex items-center gap-2 text-lg font-semibold"><i class="fa-solid fa-location-dot text-[#326437]"></i>Weather in <span id="geoLocation">Agadir</span></h2>
+                        <h2 class="cardTitle flex items-center gap-2 text-lg font-semibold"><i
+                                class="fa-solid fa-location-dot text-[#326437]"></i>Weather in <span
+                                id="geoLocation">Agadir</span></h2>
                     </header>
 
                     <div class="weatherBody flex flex-1 flex-wrap items-center gap-5">
-                        <img class="weatherIcon size-18 shrink-0 object-contain" src="images/partly-cloudy.png" alt="Partly cloudy">
+                        <img class="weatherIcon size-18 shrink-0 object-contain" src="images/partly-cloudy.png"
+                            alt="Partly cloudy">
                         <div class="weatherMain shrink-0">
-                            <p class="weatherTemp text-6xl leading-none font-semibold tracking-tighter text-[#123B2C]" id="geoWeatherTemp">24<span class="weatherUnit ml-0.5 text-xl font-medium text-[#626A67]">°C</span></p>
-                            <p class="weatherCondition mt-1.5 text-sm text-[#626A67]" id="geoWeatherCondition">Partly Cloudy</p>
+                            <p class="weatherTemp text-6xl leading-none font-semibold tracking-tighter text-[#123B2C]"
+                                id="geoWeatherTemp">24<span
+                                    class="weatherUnit ml-0.5 text-xl font-medium text-[#626A67]">°C</span></p>
+                            <p class="weatherCondition mt-1.5 text-sm text-[#626A67]" id="geoWeatherCondition">Partly
+                                Cloudy</p>
                         </div>
-                        <ul class="weatherMetrics ml-auto flex min-w-44 flex-col gap-2 border-l border-[#E8E2D8] pl-5 max-md:ml-0 max-md:w-full max-md:border-l-0 max-md:pl-0">
+                        <ul
+                            class="weatherMetrics ml-auto flex min-w-44 flex-col gap-2 border-l border-[#E8E2D8] pl-5 max-md:ml-0 max-md:w-full max-md:border-l-0 max-md:pl-0">
                             <li class="metric flex items-center gap-2.5">
                                 <i class="fa-solid fa-droplet w-4 text-center text-sm text-[#326437]"></i>
-                                <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span class="metricLabel text-sm text-[#626A67]">Humidity</span><span class="metricValue text-sm font-semibold" id="geoWeatherHumidity">68%</span></div>
+                                <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span
+                                        class="metricLabel text-sm text-[#626A67]">Humidity</span><span
+                                        class="metricValue text-sm font-semibold" id="geoWeatherHumidity">68%</span>
+                                </div>
                             </li>
                             <li class="metric flex items-center gap-2.5">
                                 <i class="fa-solid fa-wind w-4 text-center text-sm text-[#326437]"></i>
-                                <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span class="metricLabel text-sm text-[#626A67]">Wind</span><span class="metricValue text-sm font-semibold" id="geoWeatherWind">18 km/h</span></div>
+                                <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span
+                                        class="metricLabel text-sm text-[#626A67]">Wind</span><span
+                                        class="metricValue text-sm font-semibold" id="geoWeatherWind">18 km/h</span>
+                                </div>
                             </li>
                             <li class="metric flex items-center gap-2.5">
                                 <i class="fa-solid fa-cloud-rain w-4 text-center text-sm text-[#326437]"></i>
-                                <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span class="metricLabel text-sm text-[#626A67]">Precipitation</span><span class="metricValue text-sm font-semibold" id="geoWeatherRain">0 mm</span></div>
+                                <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span
+                                        class="metricLabel text-sm text-[#626A67]">Precipitation</span><span
+                                        class="metricValue text-sm font-semibold" id="geoWeatherRain">0 mm</span></div>
                             </li>
                         </ul>
                     </div>
 
                     <div class="irrigationContainer flex items-center gap-3.5 rounded-xl bg-[#E9EEDF] px-4 py-3.5">
-                        <i class="fa-solid fa-leaf irrigationIcon grid size-9 shrink-0 place-items-center rounded-full bg-white text-[#326437]"></i>
+                        <i
+                            class="fa-solid fa-leaf irrigationIcon grid size-9 shrink-0 place-items-center rounded-full bg-white text-[#326437]"></i>
                         <div class="irrigationContent flex-1">
                             <h3 class="irrigationTitle text-sm font-semibold">Irrigation Advice</h3>
-                            <p class="irrigationText mt-0.5 text-sm leading-snug text-[#626A67]" id="geoIrriAdvice">Weather is pleasant. Maintain regular watering in the morning.</p>
+                            <p class="irrigationText mt-0.5 text-sm leading-snug text-[#626A67]" id="geoIrriAdvice">
+                                Weather is pleasant. Maintain regular watering in the morning.</p>
                         </div>
                         <i class="fa-solid fa-chevron-right text-xs text-[#626A67]"></i>
                     </div>
@@ -157,49 +301,67 @@
                 <!-- Stock alerts -->
                 <article class="card alerts rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-sm">
                     <header class="cardHeader flex items-center justify-between">
-                        <h2 class="cardTitle flex items-center gap-2 text-lg font-semibold"><i class="fa-solid fa-triangle-exclamation text-[#B42318]"></i>Stock Alerts</h2>
+                        <h2 class="cardTitle flex items-center gap-2 text-lg font-semibold"><i
+                                class="fa-solid fa-triangle-exclamation text-[#B42318]"></i>Stock Alerts</h2>
                         <a class="cardLink text-sm font-medium text-[#326437] hover:underline" href="#">View all</a>
                     </header>
 
                     <ul class="alertsList flex flex-col gap-2.5 pt-3" id="stockAlertContainer">
-                        <li class="alert-item flex items-center gap-3.5 rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5">
-                            <img class="alert-item__img size-11 shrink-0 rounded-lg bg-[#E9EEDF] object-cover" src="images/rosemary-thumb.jpg" alt="">
+                        <li
+                            class="alert-item flex items-center gap-3.5 rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5">
+                            <img class="alert-item__img size-11 shrink-0 rounded-lg bg-[#E9EEDF] object-cover"
+                                src="images/rosemary-thumb.jpg" alt="">
                             <div class="alert-item__info min-w-0 flex-1">
                                 <h3 class="alert-item__name text-sm font-semibold">Rosemary</h3>
                                 <p class="alert-item__latin text-xs text-[#626A67] italic">Rosmarinus officinalis</p>
                             </div>
-                            <p class="alert-item__qty text-sm whitespace-nowrap text-[#626A67]">Qty: <strong class="alert-item__qty-value font-semibold text-[#123B2C]">4 units</strong></p>
-                            <span class="badge badge--critical inline-flex items-center gap-1.5 rounded-full bg-[#FDECEA] px-2.5 py-0.5 text-xs font-semibold text-[#B42318]"><span class="size-1.5 rounded-full bg-current"></span>Critical</span>
+                            <p class="alert-item__qty text-sm whitespace-nowrap text-[#626A67]">Qty: <strong
+                                    class="alert-item__qty-value font-semibold text-[#123B2C]">4 units</strong></p>
+                            <span
+                                class="badge badge--critical inline-flex items-center gap-1.5 rounded-full bg-[#FDECEA] px-2.5 py-0.5 text-xs font-semibold text-[#B42318]"><span
+                                    class="size-1.5 rounded-full bg-current"></span>Critical</span>
                         </li>
                     </ul>
                 </article>
             </section>
 
             <!-- Plant inventory -->
-            <section class="card inventory rounded-2xl border border-[#E8E2D8] bg-white p-6 shadow-sm">
+            <section class="plantCard inventory rounded-2xl border border-[#E8E2D8] bg-white p-6 shadow-sm">
                 <header class="inventory__header mb-5 flex flex-wrap items-center justify-between gap-4">
-                    <h2 class="inventory__title flex items-center gap-2 text-2xl font-medium"><i class="fa-solid fa-leaf text-[#326437]"></i>Plant Inventory</h2>
+                    <h2 class="inventory__title flex items-center gap-2 text-2xl font-medium"><i
+                            class="fa-solid fa-leaf text-[#326437]"></i>Plant Inventory</h2>
 
                     <div class="filters flex flex-wrap items-center gap-2.5" id="dashFilters">
                         <label class="search search--inline relative block">
-                            <i class="fa-solid fa-magnifying-glass pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-[#626A67]"></i>
+                            <i
+                                class="fa-solid fa-magnifying-glass pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-[#626A67]"></i>
                             <input
                                 class="searchInput w-full rounded-xl border border-[#E8E2D8] bg-white py-2.5 pr-4 pl-10 text-sm placeholder:text-[#9AA19D] focus:border-[#326437] focus:ring-4 focus:ring-[#326437]/15 focus:outline-none sm:w-52"
                                 type="search" placeholder="Search plants..." id="dashPlantSearchInput">
                         </label>
-                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15" id="dashCategorieFilter">
+                        <select
+                            class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
+                            id="dashCategorieFilter">
                             <option> Categories</option>
                         </select>
-                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15" id="dashExposureFilter">
+                        <select
+                            class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
+                            id="dashExposureFilter">
                             <option> Exposures</option>
                         </select>
-                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15" id="dashWateringFilter">
+                        <select
+                            class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
+                            id="dashWateringFilter">
                             <option>Watering</option>
                         </select>
-                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15" id="dashStockFilter">
+                        <select
+                            class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
+                            id="dashStockFilter">
                             <option>Stock</option>
                         </select>
-                        <select class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15" id="dashSortFilter">
+                        <select
+                            class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
+                            id="dashSortFilter">
                             <option>Sort by: Name A-Z</option>
                         </select>
                     </div>
@@ -207,12 +369,16 @@
 
                 <div class="plant-grid grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3" id="dashPlantsContainer">
 
-                    <article class="plantCard flex flex-col overflow-hidden rounded-2xl border border-[#E8E2D8] bg-white transition hover:border-[#CFC8BA] hover:shadow-md" >
-                        <img class="plant-card__img h-44 w-full bg-[#E9EEDF] object-cover" src="images/monstera.jpg" alt="Monstera Deliciosa">
+                    <article
+                        class="plantCard flex flex-col overflow-hidden rounded-2xl border border-[#E8E2D8] bg-white transition hover:border-[#CFC8BA] hover:shadow-md">
+                        <img class="plant-card__img h-44 w-full bg-[#E9EEDF] object-cover" src="images/monstera.jpg"
+                            alt="Monstera Deliciosa">
                         <div class="plant-card__body relative flex flex-1 flex-col gap-2 p-4 pb-5">
                             <h3 class="plant-card__name text-lg font-semibold">Monstera Deliciosa</h3>
                             <p class="plant-card__latin -mt-1 text-sm text-[#626A67] italic">Monstera deliciosa</p>
-                            <span class="tag w-fit rounded-full bg-[#E9EEDF] px-2.5 py-0.5 text-xs font-medium text-[#326437]">Indoor Plant</span>
+                            <span
+                                class="tag w-fit rounded-full bg-[#E9EEDF] px-2.5 py-0.5 text-xs font-medium text-[#326437]">Indoor
+                                Plant</span>
 
                             <dl class="plant-card__info my-2 grid grid-cols-2 gap-3 border-y border-[#E8E2D8] py-3">
                                 <div class="info-row flex items-start gap-2.5">
@@ -231,11 +397,19 @@
                                 </div>
                             </dl>
 
-                            <span class="status status--ok inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E4F1DF] px-2.5 py-0.5 text-xs font-semibold text-[#326437]"><span class="size-1.5 rounded-full bg-current"></span>In Stock</span>
+                            <span
+                                class="status status--ok inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E4F1DF] px-2.5 py-0.5 text-xs font-semibold text-[#326437]"><span
+                                    class="size-1.5 rounded-full bg-current"></span>In Stock</span>
 
                             <div class="plant-card__actions absolute right-4 bottom-4 flex gap-1.5">
-                                <button class="btn-icon grid size-8 cursor-pointer place-items-center rounded-lg border border-[#E8E2D8] bg-white text-sm text-[#626A67] transition hover:border-[#326437] hover:text-[#123B2C]" type="button" aria-label="Edit"><i class="fa-solid fa-pen-to-square"></i></button>
-                                <button class="btn-icon grid size-8 cursor-pointer place-items-center rounded-lg border border-[#E8E2D8] bg-white text-sm text-[#626A67] transition hover:border-[#B42318] hover:bg-[#FDECEA] hover:text-[#B42318]" type="button" aria-label="Delete"><i class="fa-solid fa-trash"></i></button>
+                                <button
+                                    class="btn-icon grid size-8 cursor-pointer place-items-center rounded-lg border border-[#E8E2D8] bg-white text-sm text-[#626A67] transition hover:border-[#326437] hover:text-[#123B2C]"
+                                    type="button" aria-label="Edit" id="plantEditBtn" data-action="edit"><i
+                                        class="fa-solid fa-pen-to-square"></i></button>
+                                <button
+                                    class="btn-icon grid size-8 cursor-pointer place-items-center rounded-lg border border-[#E8E2D8] bg-white text-sm text-[#626A67] transition hover:border-[#B42318] hover:bg-[#FDECEA] hover:text-[#B42318]"
+                                    type="button" aria-label="Delete" id="plantDltBtn" data-action="delete"><i
+                                        class="fa-solid fa-trash"></i></button>
                             </div>
                         </div>
                     </article>
@@ -243,7 +417,9 @@
                 </div>
 
                 <footer class="inventory__footer mt-6 flex justify-center">
-                    <button class="btn btn--outline inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E8E2D8] bg-white px-5 py-2.5 text-sm font-semibold text-[#123B2C] transition hover:border-[#326437] hover:bg-[#FBF9F5]" type="button">View all plants <i class="fa-solid fa-chevron-down text-[0.65rem]"></i></button>
+                    <button
+                        class="btn btn--outline inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#E8E2D8] bg-white px-5 py-2.5 text-sm font-semibold text-[#123B2C] transition hover:border-[#326437] hover:bg-[#FBF9F5]"
+                        type="button">View all plants <i class="fa-solid fa-chevron-down text-[0.65rem]"></i></button>
                 </footer>
             </section>
 

@@ -1,8 +1,8 @@
-const forecastAPI =
+export const forecastAPI =
   "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m";
-const geoAPI =
+export const geoAPI =
   "https://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=10&language=en&format=json";
-const dataPath = "../Data/plants.JSON";
+export const plantsPath = "../Data/plants.JSON";
 
 
 
@@ -14,7 +14,6 @@ export const fetchdata = async (path) => {
       throw new Error(`HTTP error: ${response.status}`);
     }
     const data = await response.json();
-    console.log(data)
     return data;
   } catch (error) {
     console.error(error);
@@ -25,7 +24,7 @@ export const fetchdata = async (path) => {
 ///----------Total KPIs
 
 export const totalKPIs = async () => {
-  const data = await fetchdata(dataPath);
+  const data = await fetchdata(plantsPath);
   const plants = data.plants;
   console.log(plants);
   let totalRefs = 0;
@@ -34,12 +33,13 @@ export const totalKPIs = async () => {
   plants.forEach((plant) => {
     totalPlants += plant.quantity;
     totalRefs++;
-    totalValue += plant.price;
+    totalValue += plant.price * plant.quantity;
   });
   return { totalRefs, totalPlants, totalValue };
 };
 
 totalKPIs();
 
-///---------
+///---------fetch plants
+
 

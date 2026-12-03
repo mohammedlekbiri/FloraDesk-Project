@@ -20,12 +20,15 @@ export const dashStockFilter = document.querySelector("#dashStockFilter");
 export const dashSortFilter = document.querySelector("#dashSortFilter");
 export const dashPlantsContainer = document.querySelector("#dashPlantsContainer");
 export const dashPlantsItem = document.querySelector("#dashStockFilter");
-// export const dashStockFilter = document.querySelector("#dashStockFilter");
-// export const dashStockFilter = document.querySelector("#dashStockFilter");
-// export const dashStockFilter = document.querySelector("#dashStockFilter");
-// export const dashStockFilter = document.querySelector("#dashStockFilter");
-// export const dashStockFilter = document.querySelector("#dashStockFilter");
-// export const dashStockFilter = document.querySelector("#dashStockFilter");
+export const plantEditBtn = document.querySelector("#plantEditBtn");
+export const plantDltBtn = document.querySelector("#plantDltBtn");
+export const plantForm = document.querySelector("#addPlantForm");
+export const PlantDialog = document.querySelector("#addPlantDialog");
+export const confirmAddPlant = document.querySelector("#confirmAddPlant");
+export const cancelDialogBtn = document.querySelector("#cancelDialogBtn");
+export const closeDialog = document.querySelector("#closeDialogBtn");
+export const plantCard = document.querySelector(".plantCard");
+
 // export const dashStockFilter = document.querySelector("#dashStockFilter");
 
 
