@@ -1,5 +1,7 @@
 import {  fetchdata, plantsPath } from "./API.js";
 import { dashPlantsContainer } from "./DOM.js";
+import { plantarray } from "./helper.js";
+import { getData } from "./LocalStorage.js";
 
 
 
@@ -8,9 +10,9 @@ import { dashPlantsContainer } from "./DOM.js";
 //------------ render Plant Items in the Dashboard
 
 export const renderPlant = async ()=>{
-    let data = await fetchdata(plantsPath)
-    let plants = data.plants
-    
+  
+        let plants = await plantarray();
+        // if(!plants){ plants = await plantarray() }
     dashPlantsContainer.innerHTML=`` ;
     let html = plants.map(item => {
         // let stockbadge= item.stock == 0 ? '<span class="status status--ok inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E4F1DF] px-2.5 py-0.5 text-xs font-semibold text-[#326437]"><span class="size-1.5 rounded-full bg-current"></span>In Stock</span>'

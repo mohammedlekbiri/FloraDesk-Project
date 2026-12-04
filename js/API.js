@@ -26,7 +26,7 @@ export const fetchdata = async (path) => {
 export const totalKPIs = async () => {
   const data = await fetchdata(plantsPath);
   const plants = data.plants;
-  console.log(plants);
+  // console.log(plants);
   let totalRefs = 0;
   let totalPlants = 0;
   let totalValue = 0;

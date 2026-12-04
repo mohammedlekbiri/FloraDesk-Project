@@ -28,6 +28,13 @@ export const confirmAddPlant = document.querySelector("#confirmAddPlant");
 export const cancelDialogBtn = document.querySelector("#cancelDialogBtn");
 export const closeDialog = document.querySelector("#closeDialogBtn");
 export const plantCard = document.querySelector(".plantCard");
+export const plantName = document.querySelector("#plantName");
+export const plantScientificName = document.querySelector("#scientificName");
+export const plantCategory = document.querySelector("#category");
+export const plantExposure = document.querySelector("#exposure");
+export const plantIrrigation = document.querySelector("#irrigation");
+export const plantquantity = document.querySelector("#quantity");
+export const plantPricePerUnit = document.querySelector("#pricePerUnit");
 
 // export const dashStockFilter = document.querySelector("#dashStockFilter");
 
