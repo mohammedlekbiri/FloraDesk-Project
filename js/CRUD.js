@@ -92,7 +92,7 @@ export const modifyPlant = async (id) => {
     });
     console.log(plantToModify[0]);
 
-    const formData = new FormData(plantForm);
+    // const formData = new FormData(plantForm);
     editID = plantToModify[0].id 
     plantName.value = plantToModify[0].name;
     plantScientificName.value = plantToModify[0].scientificName;

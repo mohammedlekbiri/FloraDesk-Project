@@ -269,10 +269,17 @@
                 <!-- Weather -->
                 <article
                     class="weatherCard flex flex-col gap-4 rounded-2xl border border-[#E8E2D8] bg-white p-5 shadow-sm">
-                    <header class="cardHeader flex items-center justify-between">
+                    <header class="cardHeader flex items-center justify-between pr-4 pl-4">
                         <h2 class="cardTitle flex items-center gap-2 text-lg font-semibold"><i
                                 class="fa-solid fa-location-dot text-[#326437]"></i>Weather in <span
                                 id="geoLocation">Agadir</span></h2>
+                        <label class="search search--inline relative block">
+                            <i
+                                class="fa-solid fa-magnifying-glass pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-[#626A67]"></i>
+                            <input
+                                class="searchInput w-full rounded-xl border border-[#E8E2D8] bg-white py-2.5 pr-4 pl-10 text-sm placeholder:text-[#9AA19D] focus:border-[#326437] focus:ring-4 focus:ring-[#326437]/15 focus:outline-none sm:w-52"
+                                type="search" placeholder="Search plants..." id="dashPlantSearchInput">
+                        </label>
                     </header>
 
                     <div class="weatherBody flex flex-1 flex-wrap items-center gap-5">
@@ -366,27 +373,34 @@
                         <select
                             class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
                             id="dashCategorieFilter">
-                            <option> Categories</option>
+                            <option disabled selected> Categories</option>
                         </select>
                         <select
                             class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
                             id="dashExposureFilter">
-                            <option> Exposures</option>
+                            <option disabled selected> Exposures</option>
                         </select>
                         <select
                             class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
                             id="dashWateringFilter">
-                            <option>Watering</option>
+                            <option disabled selected>Watering</option>
                         </select>
                         <select
                             class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
                             id="dashStockFilter">
-                            <option>Stock</option>
+                            <option value="" disabled selected>Stock</option>
+                            <option value="instock">In stock</option>
+                            <option value="lowstock">Low stock</option>
+                            <option value="nostock">Out Of stock</option>
                         </select>
                         <select
                             class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
                             id="dashSortFilter">
+                            <option value="" selected disabled>Sort by</option>
                             <option>Sort by: Name A-Z</option>
+                            <option>Sort by: Name Z-A</option>
+                            <option>Sort by: Price Low to High</option>
+                            <option>Sort by: Price High to Low</option>
                         </select>
                     </div>
                 </header>

@@ -1,6 +1,6 @@
 import {  fetchdata, plantsPath } from "./API.js";
-import { dashPlantsContainer } from "./DOM.js";
-import { plantarray } from "./helper.js";
+import { dashPlantsContainer,dashCategorieFilter,dashExposureFilter,dashPlantSearchInput,dashWateringFilter,dashSortFilter,dashStockFilter } from "./DOM.js";
+import { plantarray,getPlantCategories,getPlantExposures,getPlantWatering } from "./helper.js";
 import { getData } from "./LocalStorage.js";
 
 
@@ -58,5 +58,49 @@ export const renderPlant = async ()=>{
 // renderPlant()
 
 
+
+
+// ------ render filter options ---------//
+//---- render categories
+export const renderCategories = async ()=>{
+    try {
+        let categories = await getPlantCategories()
+        categories.forEach(category => {
+            dashCategorieFilter.innerHTML += `<option >${category}</option>`
+            console.log(category)
+        });
+       
+    } catch (error) {
+        console.error(error.name)
+        console.error(error.status)
+    }
+}
+//---- render exposures 
+export const renderExposures = async ()=>{
+    try {
+        let exposures = await getPlantExposures()
+        exposures.forEach(exposure => {
+            dashExposureFilter.innerHTML += `<option >${exposure}</option>`
+            console.log(exposure)
+        });
+       
+    } catch (error) {
+       console.error(error.name)
+        console.error(error.status) 
+    }
+}
+//----- render watering
+export const renderWatering = async ()=>{
+    try {
+        let waterings = await getPlantWatering()
+        waterings.forEach(watering => {
+            dashWateringFilter.innerHTML += `<option >${watering}</option>`
+            console.log(watering)
+        });
+       
+    } catch (error) {
+        
+    }
+}
 
 

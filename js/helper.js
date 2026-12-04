@@ -2,7 +2,8 @@ import Swal from "https://cdn.jsdelivr.net/npm/sweetalert2@11/+esm"
 import { fetchdata, plantsPath } from "./API.js";
 import { saveData, getData, resetData } from "./LocalStorage.js";
 
-///---------
+///---------get the updated plants data or initialize it in Local Storage
+
 export const plantarray = async () => {
   try {
     const storedPlants = getData("plants");
@@ -13,7 +14,7 @@ export const plantarray = async () => {
       return storedPlants;
     }
 
-    //------ first time user visit
+    //------ first time user visit ( initialize Local Storage)
     
     const data = await fetchdata(plantsPath);
     const plantArray = data.plants;
@@ -25,6 +26,63 @@ export const plantarray = async () => {
 };
 }
 
+////------------- get categories from plants.json
+export const getPlantCategories = async ()=>{
+    try {
+        const plants = await plantarray();
+        const categories = []
+        console.log(plants)
+        for(const p of plants){
+            const category = p.category?.trim()
+            if(category && !categories.includes(category)){
+                categories.push(p.category)
+            }
+
+        }return categories
+    } catch (error) {
+        console.error(error.message);
+        
+    }
+}
+getPlantCategories()    
+////------------- get exposures from plants.json
+export const getPlantExposures = async ()=>{
+    try {
+        const plants = await plantarray();
+        const exposures = []
+        console.log(plants)
+        for(const p of plants){
+            const exposure = p.exposition?.trim()
+            if(exposure && !exposures.includes(exposure)){
+                exposures.push(p.exposition)
+            }
+
+        }return exposures
+    } catch (error) {
+        console.error(error.message);
+        
+    }
+}
+getPlantExposures()
+////------------- get watering from plants.json
+export const getPlantWatering = async ()=>{
+    try {
+        const plants = await plantarray();
+        const waterings = []
+        console.log(plants)
+        for(const p of plants){
+            const wateringstate = p.watering?.trim()
+            if(wateringstate && !waterings.includes(wateringstate)){
+                waterings.push(p.watering)
+            }
+
+        }return waterings
+    } catch (error) {
+        console.error(error.message);
+        
+    }
+}
+getPlantWatering()
 
 
 ////-------- swal for handling CRUD
@@ -120,5 +178,5 @@ export const deleteSwal = async (itemName = "this plant") => {
 //--------- parse data in form entries for modify
 
 export const getPlanData = ()=>{
-    
+
 }

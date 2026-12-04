@@ -5,7 +5,7 @@ export const geoAPI =
 export const plantsPath = "../Data/plants.JSON";
 
 
-
+///---------fetch plants from plants.JSON
 export const fetchdata = async (path) => {
   try {
     const response = await fetch(path);
@@ -40,6 +40,6 @@ export const totalKPIs = async () => {
 
 totalKPIs();
 
-///---------fetch plants
+///---------fetch geolocation from 
 
 
