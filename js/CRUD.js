@@ -1,11 +1,24 @@
 import { plantarray } from "./helper.js";
 import { saveData, getData, resetData } from "./LocalStorage.js";
-import { plantForm, PlantDialog, plantName, plantScientificName, plantExposure, plantIrrigation, plantquantity, plantPricePerUnit, plantCategory } from "./DOM.js";
+import {
+  plantForm,
+  PlantDialog,
+  plantName,
+  plantScientificName,
+  plantExposure,
+  plantIrrigation,
+  plantquantity,
+  plantPricePerUnit,
+  plantCategory,
+  confirmAddPlant,
+} from "./DOM.js";
 import { renderPlant } from "./UI.js";
 
+let editID = null;
 ///-------create plant
 
 export const createPlant = async () => {
+  
   try {
     const plants = await plantarray();
 
@@ -22,62 +35,76 @@ export const createPlant = async () => {
       price: parseFloat(formData.get("price")),
       image: formData.get("image").size > 0 ? formData.get("image") : null,
     };
-
-    const updatedPlants = [...plants, plant];
+    if (editID !== null) {
+      const updatedPlants = plants.map((p) => (p.id === editID ? { ...p, ...plant } : p));
+      console.log(updatedPlants);
+      console.log("item modified")
+      saveData("plants", updatedPlants);
+      renderPlant();
+       editID = null;
+      confirmAddPlant.textContent = "Add Plant";
+    }else{
+      const updatedPlants = [...plants, plant];
     console.log(updatedPlants);
+    console.log("item added")
     console.log(plant);
     saveData("plants", updatedPlants);
-    renderPlant();
+    renderPlant();}
+    
   } catch (error) {
-    console.error(error.message);
+    console.error(error.message + error.stack);
   }
 };
 
 ///-------delete plant
 
-export const deletePlant = async (id) => {
+export const deletePlant = async (item) => {
   try {
     const plants = await plantarray();
+    // console.log(plants);
+    console.log(item.dataset.id);
     console.log(plants);
-    console.log(id);
+    
 
-    const newArray = plants.filter((plant) => plant.id !== id);
+    const newArray = plants.filter((plant) => plant.id !== item.dataset.id);
     console.log(newArray);
+    
     saveData("plants", newArray);
+    let seeplants = getData("plants") 
+    console.log(seeplants)
     renderPlant();
+    
     return newArray;
-  } catch (error) {}
+  } catch (error) {
+    console.error(error.message);
+    
+  }
 };
 
 ///-----------modify plant
 
-export const modifyPlant = async (id, newInput = {}) => {
+export const modifyPlant = async (id) => {
   try {
     const plants = await plantarray();
-    console.log(plants)
-    const plantToModify = plants.filter((p)=>{
-      
-      
-       return p.id == id
-    })
-    console.log(plantToModify);
-    console.log(newInput);
+    console.log(plants);
+    const plantToModify = plants.filter((p) => {
+      return p.id == id;
+    });
+    console.log(plantToModify[0]);
+
     const formData = new FormData(plantForm);
-    console.log(newInput)
-  
-    plantName.value = newInput.name;
-    plantScientificName.value = newInput.scientificName;
-    plantCategory.value = newInput.category;
-    plantExposure.value = newInput.exposition;
-    plantIrrigation.value = newInput.watering;
-    plantquantity.value = newInput.quantity;
-    plantPricePerUnit.value = newInput.price;
-    
-    
-    
+    editID = plantToModify[0].id 
+    plantName.value = plantToModify[0].name;
+    plantScientificName.value = plantToModify[0].scientificName;
+    plantCategory.value = plantToModify[0].category;
+    plantExposure.value = plantToModify[0].exposition;
+    plantIrrigation.value = plantToModify[0].watering;
+    plantquantity.value = plantToModify[0].quantity;
+    plantPricePerUnit.value = plantToModify[0].price;
+
+    confirmAddPlant.textContent = "Modify";
     
   } catch (error) {
     console.error(error.name + error.status);
-    
   }
 };
