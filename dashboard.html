@@ -7,9 +7,8 @@
     <title>FloraDesk — Overview</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="[https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css](https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css)">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
     <script src="./js/Main.js" type="module"></script>
-    <link rel="stylesheet"  href="./node_modules/sweetalert2/dist/sweetalert2.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
 </head>
 
@@ -54,8 +53,6 @@
 
         <!-- ============ MAIN ============ -->
         <main class="main flex min-w-0 flex-1 flex-col gap-6 bg-[#FBF9F5] px-8 py-6 max-sm:px-4">
-
-            <!-- dialog modal -->
 
             <!-- Dialog Modal -->
             <dialog id="addPlantDialog"
@@ -175,9 +172,6 @@
                 </form>
             </dialog>
 
-
-
-
             <!-- Top bar -->
             <header
                 class="topbar flex items-center justify-between gap-3 border-b border-[#E8E2D8] pb-3 max-sm:flex-col max-sm:items-stretch">
@@ -191,7 +185,7 @@
                         class="fa-solid fa-magnifying-glass pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-[#626A67]"></i>
                     <input
                         class="searchInput w-full rounded-xl border border-[#E8E2D8] bg-white py-2.5 pr-4 pl-10 text-sm placeholder:text-[#9AA19D] focus:border-[#326437] focus:ring-4 focus:ring-[#326437]/15 focus:outline-none sm:w-72"
-                        type="search" placeholder="Search plants, categories...">
+                        type="search" placeholder="Search plants, categories..." id="topbarSearchInput">
                 </label>
             </header>
 
@@ -278,7 +272,7 @@
                                 class="fa-solid fa-magnifying-glass pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-[#626A67]"></i>
                             <input
                                 class="searchInput w-full rounded-xl border border-[#E8E2D8] bg-white py-2.5 pr-4 pl-10 text-sm placeholder:text-[#9AA19D] focus:border-[#326437] focus:ring-4 focus:ring-[#326437]/15 focus:outline-none sm:w-52"
-                                type="search" placeholder="Search plants..." id="dashPlantSearchInput">
+                                type="search" placeholder="Search city..." id="geoCitySearchInput">
                         </label>
                     </header>
 
@@ -373,22 +367,22 @@
                         <select
                             class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
                             id="dashCategorieFilter">
-                            <option disabled selected> Categories</option>
+                            <option value="all" selected>Categories</option>
                         </select>
                         <select
                             class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
                             id="dashExposureFilter">
-                            <option disabled selected> Exposures</option>
+                            <option value="all" selected>Exposures</option>
                         </select>
                         <select
                             class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
                             id="dashWateringFilter">
-                            <option disabled selected>Watering</option>
+                            <option value="all" selected>Watering</option>
                         </select>
                         <select
                             class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
                             id="dashStockFilter">
-                            <option value="" disabled selected>Stock</option>
+                            <option value="all" selected>Stock</option>
                             <option value="instock">In stock</option>
                             <option value="lowstock">Low stock</option>
                             <option value="nostock">Out Of stock</option>
@@ -396,11 +390,11 @@
                         <select
                             class="select cursor-pointer rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5 text-sm text-[#123B2C] hover:border-[#326437] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#326437]/15"
                             id="dashSortFilter">
-                            <option value="" selected disabled>Sort by</option>
-                            <option>Sort by: Name A-Z</option>
-                            <option>Sort by: Name Z-A</option>
-                            <option>Sort by: Price Low to High</option>
-                            <option>Sort by: Price High to Low</option>
+                            <option value="" selected>Sort by</option>
+                            <option value="a-z">Sort by: Name A-Z</option>
+                            <option value="z-a">Sort by: Name Z-A</option>
+                            <option value="L-H">Sort by: Price Low to High</option>
+                            <option value="price-high-low">Sort by: Price High to Low</option>
                         </select>
                     </div>
                 </header>

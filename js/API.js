@@ -23,23 +23,8 @@ export const fetchdata = async (path) => {
 
 ///----------Total KPIs
 
-export const totalKPIs = async () => {
-  const data = await fetchdata(plantsPath);
-  const plants = data.plants;
-  // console.log(plants);
-  let totalRefs = 0;
-  let totalPlants = 0;
-  let totalValue = 0;
-  plants.forEach((plant) => {
-    totalPlants += plant.quantity;
-    totalRefs++;
-    totalValue += plant.price * plant.quantity;
-  });
-  return { totalRefs, totalPlants, totalValue };
-};
 
-totalKPIs();
 
-///---------fetch geolocation from 
+///---------fetch geolocation from  
 
 

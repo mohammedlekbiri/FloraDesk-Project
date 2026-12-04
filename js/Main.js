@@ -1,21 +1,26 @@
-import { fetchdata } from "./API.js";
+import { fetchdata, plantsPath } from "./API.js";
 import {
   dashPlantsContainer,
   heroAddPlantBtn,
   plantForm,
   PlantDialog,
-  confirmAddPlant,
   cancelDialogBtn,
   dashPlantSearchInput,
+  dashCategorieFilter,
+  dashExposureFilter,
+  dashWateringFilter,
+  dashStockFilter,
+  dashSortFilter,
   dashFilters,
   closeDialog,
-  plantEditBtn,
-  plantDltBtn,
+  totalMoney,
+  totalPlantRefs,
+  totalStockUnits
 } from "./DOM.js";
-import { renderPlant,renderCategories,renderExposures, renderWatering } from "./UI.js";
+import { renderPlant, renderCategories, renderExposures, renderWatering } from "./UI.js";
 import { createPlant, deletePlant, modifyPlant } from "./CRUD.js";
-import { plantarray, createSwal, modifySwal, deleteSwal } from "./helper.js";
-import { saveData } from "./LocalStorage.js";
+import { plantarray, createSwal, deleteSwal, sortPlants } from "./helper.js";
+import { getData } from "./LocalStorage.js";
 
 //----------event listeners
 
@@ -25,33 +30,45 @@ document.addEventListener("DOMContentLoaded", () => {
   renderCategories();
   renderExposures();
   renderWatering();
+  totalKPIs();
 });
-//------- add plant event listener
+
+//---------KPI Logic and displaying
+export const totalKPIs = async () => {
+  const plants =  await plantarray()
+
+  let totalPlantType = 0;
+  let totalPlants = 0;
+  let totalValue = 0;
+  plants.forEach((plant) => {
+    totalPlants += plant.quantity;
+    totalPlantType++;
+    totalValue += plant.price * plant.quantity;
+  });
+  totalMoney.textContent = totalValue;
+  totalPlantRefs.textContent = totalPlantType;
+  totalStockUnits.textContent = totalPlants;
+  return { totalPlantType, totalPlants, totalValue };
+};
 
 //-------modify or delete plant event listeners
 dashPlantsContainer.addEventListener("click", async (e) => {
   const res = plantAction(e);
-  // console.log(e.targetID)
-  // console.log(res);
-  const plants = await plantarray();
+  if (!res) return;
 
   if (res.action == "edit") {
     plantForm.reset();
     PlantDialog.showModal();
-
     modifyPlant(res.targetID);
   } else {
     const confirmation = await deleteSwal();
     if (confirmation) {
-      console.log("hi this is it ");
-
-      console.log(res.target);
-
       deletePlant(res.target);
       renderPlant();
     }
   }
 });
+
 //------dialog opening and closing
 heroAddPlantBtn.addEventListener("click", () => {
   plantForm.reset();
@@ -64,27 +81,28 @@ closeDialog.addEventListener("click", () => {
 cancelDialogBtn.addEventListener("click", () => {
   PlantDialog.close();
 });
-//---dialog form submit
-plantForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  console.log(e.target.classList);
 
-  createPlant();
+//---dialog form submit
+plantForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  console.log('submit fired');
+  
+  await createPlant();
+  await totalKPIs();
   PlantDialog.close();
   createSwal();
-  renderPlant();
+  await renderPlant();
+  console.log('plant created')
+  PlantDialog.close();
+
 });
 
 ///----------- return the selected plant
-
 const plantAction = (e) => {
   try {
     const card = e.target.closest("[data-id]");
     const actionBtn = e.target.closest("[data-action]");
     const selectedPlant = e.target.closest(".plantCard");
-    // console.log(card);
-    // console.log(actionBtn);
-    // console.log(selectedPlant);
 
     if (!actionBtn || !card) return;
     return {
@@ -92,50 +110,76 @@ const plantAction = (e) => {
       targetID: actionBtn.dataset.id,
       target: selectedPlant,
     };
-    // console.log(action)
   } catch (err) {
     console.error(err.message);
   }
 };
 
-///----------- handle the filtring function
+///----------- handle the filtering function
+export function getFilteredPlants(
+  plants,
+  { searchText = "", category = "", exposure = "", watering = "", stock = "", sort = "" }
+) {
+  const query = searchText.trim().toLowerCase();
 
-export const getFilteredPlants = async (
-  search,
-  category,
-  exposure,
-  watering,
-  stock,
-  sort,
-) => {
-  try {
-    const plants = await plantarray();
-    console.log(search.value);
-    
-    const searchresult = (search?.value ?? "").trim().toLowerCase();
+  let result = plants.filter((plant) => {
+    // 1. Search filter (matches name OR scientificName if search box is non-empty)
+    if (query) {
+      const name = (plant.name ?? "").toLowerCase();
+      const sci = (plant.scientificName ?? "").toLowerCase();
+      if (!name.includes(query) && !sci.includes(query)) return false;
+    }
 
-    console.log("search arg:", search.value);
-    console.log("searchresult:", JSON.stringify(searchresult));
+    // 2. Category filter
+    if (category && category !== "all") {
+      if ((plant.category ?? "").toLowerCase() !== category.toLowerCase()) return false;
+    }
 
-    const filteredPlants = plants.filter((plant) => {
-      if (!searchresult) return true; // Keep all when search box is empty
+    // 3. Exposure filter
+    if (exposure && exposure !== "all") {
+      if ((plant.exposition ?? "").toLowerCase() !== exposure.toLowerCase()) return false;
+    }
 
-      const name = (plant.name || "").toLowerCase();
-      const scientificName = (plant.scientificName || "").toLowerCase();
-      return (
-        name.includes(searchresult) || scientificName.includes(searchresult)
-      );
-    });
+    // 4. Watering filter
+    if (watering && watering !== "all") {
+      if ((plant.watering ?? "").toLowerCase() !== watering.toLowerCase()) return false;
+    }
 
-    console.log("filtered count:", filteredPlants.length, "of", plants.length);
-    return filteredPlants;
-  } catch (error) {
-    console.error(error.message);
-    console.error(error.stack);
-    return [];
-  }
-};
+    // 5. Stock filter
+    if (stock && stock !== "all") {
+      const qty = Number(plant.quantity) || 0;
+      if (stock === "instock" && qty <= 0) return false;
+      if (stock === "lowstock" && (qty <= 0 || qty > 5)) return false;
+      if (stock === "nostock" && qty > 0) return false;
+    }
 
-dashFilters.addEventListener('change',(e)=>{
-  getFilteredPlants(dashPlantSearchInput);
-})
+    return true;
+  });
+
+  // 6. Sort last on a shallow copy so original array stays untouched
+  result = sortPlants([...result], sort);
+
+  return result;
+}
+
+dashFilters.addEventListener("change", () => {
+  updatePlantsView();
+});
+dashFilters.addEventListener("input", () => {
+  updatePlantsView();
+});
+
+async function updatePlantsView() {
+  const plants = await plantarray();
+
+  const filtered = getFilteredPlants(plants, {
+    searchText: dashPlantSearchInput?.value ?? "",
+    category: dashCategorieFilter?.value ?? "",
+    exposure: dashExposureFilter?.value ?? "",
+    watering: dashWateringFilter?.value ?? "",
+    stock: dashStockFilter?.value ?? "",
+    sort: dashSortFilter?.value ?? ""
+  });
+
+  renderPlant(filtered);
+}

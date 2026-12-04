@@ -84,6 +84,26 @@ export const getPlantWatering = async ()=>{
 }
 getPlantWatering()
 
+///---------sort function for plants
+
+export const sortPlants = (plants, sortBy="") =>{
+  if (!Array.isArray(plants)) return [];
+  const copy = [...plants];
+
+  if (sortBy === "a-z") {
+    return copy.sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));
+  }
+
+  if (sortBy === "z-a") {
+    return copy.sort((a, b) => (b.name ?? "").localeCompare(a.name ?? ""));
+  }
+
+  if (sortBy === "price-high-low") {
+    return copy.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+  }
+
+  return copy;
+}
 
 ////-------- swal for handling CRUD
   const swalWithTailwindButtons = Swal.mixin({
