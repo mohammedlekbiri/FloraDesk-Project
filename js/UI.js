@@ -3,6 +3,12 @@ import {
   dashCategorieFilter,
   dashExposureFilter,
   dashWateringFilter,
+  geoWeatherTemp,
+  geoWeatherCondition,
+  geoWeatherHumidity,
+  geoWeatherWind,
+  geoWeatherRain,
+  geoIrriAdvice
 } from "./DOM.js";
 import {
   plantarray,
@@ -111,3 +117,21 @@ export const renderWatering = async () => {
     console.error(error);
   }
 };
+
+
+///------- render weather data 
+export const renderWeather = async ()=>{
+  let res = await getCityCoordinates("tangier")
+  const weather = await getWeatherByCoordinates(res.latitude,res.longitude)
+  const {current , current_units} = weather ;
+  console.log(current)
+  console.log(current_units);
+  geoLocation.textContent = res.country ? `${res.name}, ${res.country}` : res.name;
+  geoWeatherTemp.innerHTML = `${current.temperature_2m}<span class="weatherUnit ml-0.5 text-xl font-medium text-[#626A67]">${current_units.temperature_2m}</span>`;
+  geoWeatherHumidity.textContent = `${current.relative_humidity_2m}${current_units.relative_humidity_2m}`;
+  geoWeatherRain.textContent = `${current.precipitation} ${current_units.precipitation}`;
+  geoWeatherWind.textContent = `${current.wind_speed_10m} ${current_units.wind_speed_10m}`;
+
+  
+  
+}

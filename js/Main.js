@@ -1,4 +1,4 @@
-import { fetchdata, plantsPath } from "./API.js";
+import { fetchdata, plantsPath, getCityCoordinates, getWeatherByCoordinates } from "./API.js";
 import {
   dashPlantsContainer,
   heroAddPlantBtn,
@@ -15,9 +15,22 @@ import {
   closeDialog,
   totalMoney,
   totalPlantRefs,
-  totalStockUnits
+  totalStockUnits,
+  citySearchInput,
+  weatherImage,
+  geoLocation, 
+  geoWeatherTemp,
+  geoWeatherTempUnit,
+  geoWeatherCondition,
+  geoWeatherHumidity,
+  geoWeatherWind,
+  geoWeatherRain,
+  geoIrriAdvice,
+  geoWeatherHumidityUnit,
+  geoWeatherRainVolume,
+  geoWeatherWindSpeed
 } from "./DOM.js";
-import { renderPlant, renderCategories, renderExposures, renderWatering } from "./UI.js";
+import { renderPlant, renderCategories, renderExposures, renderWatering, renderWeather} from "./UI.js";
 import { createPlant, deletePlant, modifyPlant } from "./CRUD.js";
 import { plantarray, createSwal, deleteSwal, sortPlants } from "./helper.js";
 import { getData } from "./LocalStorage.js";
@@ -183,3 +196,17 @@ async function updatePlantsView() {
 
   renderPlant(filtered);
 }
+
+///------------ 
+
+document.addEventListener('DOMContentLoaded', getCityCoordinates())
+
+citySearchInput.addEventListener('change', async (e)=>{
+  const searchtext = e.target.value;
+  console.log(searchtext);
+  const coordinates = await getCityCoordinates(searchtext) ;
+  latitude = coordinates.latitude;
+  longitude = coordinates.longitude;
+
+  
+})
