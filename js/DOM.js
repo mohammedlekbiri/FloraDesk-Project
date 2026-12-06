@@ -41,6 +41,7 @@ export const plantExposure = document.querySelector("#exposure");
 export const plantIrrigation = document.querySelector("#irrigation");
 export const plantquantity = document.querySelector("#quantity");
 export const plantPricePerUnit = document.querySelector("#pricePerUnit");
+export const formActionText = document.querySelector("#formActionText");
 
 // export const dashStockFilter = document.querySelector("#dashStockFilter");
 

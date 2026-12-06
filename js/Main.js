@@ -28,7 +28,8 @@ import {
   geoIrriAdvice,
   geoWeatherHumidityUnit,
   geoWeatherRainVolume,
-  geoWeatherWindSpeed
+  geoWeatherWindSpeed,
+  formActionText
 } from "./DOM.js";
 import { renderPlant, renderCategories, renderExposures, renderWatering, renderWeather} from "./UI.js";
 import { createPlant, deletePlant, modifyPlant } from "./CRUD.js";
@@ -49,20 +50,21 @@ document.addEventListener("DOMContentLoaded", () => {
 //---------KPI Logic and displaying
 export const totalKPIs = async () => {
   const plants =  await plantarray()
+console.log(plants)
 
-  let totalPlantType = 0;
-  let totalPlants = 0;
-  let totalValue = 0;
-  plants.forEach((plant) => {
-    totalPlants += plant.quantity;
-    totalPlantType++;
-    totalValue += plant.price * plant.quantity;
-  });
+const totalPlantType = plants.length;
+const totalPlants = plants.reduce((sum, plant)=> sum + plant.quantity, 0);
+const totalValue = plants.reduce((sum,plant)=> sum + plant.quantity * plant.price, 0)
+const criticStockItems = plants.filter((plant) => {plant.price <= 5})
+console.log(criticStockItems);
+
   totalMoney.textContent = totalValue;
   totalPlantRefs.textContent = totalPlantType;
   totalStockUnits.textContent = totalPlants;
-  return { totalPlantType, totalPlants, totalValue };
+  return { totalPlantType, totalPlants, totalValue, criticStockItems };
 };
+
+
 
 //-------modify or delete plant event listeners
 dashPlantsContainer.addEventListener("click", async (e) => {
@@ -73,11 +75,13 @@ dashPlantsContainer.addEventListener("click", async (e) => {
     plantForm.reset();
     PlantDialog.showModal();
     modifyPlant(res.targetID);
+    totalKPIs();
   } else {
     const confirmation = await deleteSwal();
     if (confirmation) {
       deletePlant(res.target);
       renderPlant();
+      totalKPIs();
     }
   }
 });
@@ -86,6 +90,7 @@ dashPlantsContainer.addEventListener("click", async (e) => {
 heroAddPlantBtn.addEventListener("click", () => {
   plantForm.reset();
   PlantDialog.showModal();
+   formActionText.textContent = "Add a new plant"
 });
 
 closeDialog.addEventListener("click", () => {
@@ -99,14 +104,15 @@ cancelDialogBtn.addEventListener("click", () => {
 plantForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   console.log('submit fired');
-  
+ 
+
   await createPlant();
   await totalKPIs();
   PlantDialog.close();
   createSwal();
   await renderPlant();
   console.log('plant created')
-  PlantDialog.close();
+  
 
 });
 
@@ -175,6 +181,8 @@ export function getFilteredPlants(
   return result;
 }
 
+//---------filters  selection event listenner
+
 dashFilters.addEventListener("change", () => {
   updatePlantsView();
 });
@@ -197,16 +205,28 @@ async function updatePlantsView() {
   renderPlant(filtered);
 }
 
-///------------ 
+///------------ weather input event listenner
 
-document.addEventListener('DOMContentLoaded', getCityCoordinates())
 
 citySearchInput.addEventListener('change', async (e)=>{
   const searchtext = e.target.value;
-  console.log(searchtext);
+  // console.log(searchtext);
   const coordinates = await getCityCoordinates(searchtext) ;
-  latitude = coordinates.latitude;
-  longitude = coordinates.longitude;
+  // console.log(coordinates.name);
+  // console.log(coordinates.country);
+  
+
+  const latitude = coordinates.latitude;
+  const longitude = coordinates.longitude;
+ 
+  
+  let weatherResult = await getWeatherByCoordinates(latitude, longitude);
+  let weatherData = weatherResult.current;
+  let wheatherUnits = weatherResult.current_units
+  // console.log(weatherData)
+  // console.log(wheatherUnits);
+  
+   await renderWeather(coordinates.name,coordinates.country,weatherData,wheatherUnits);
 
   
 })

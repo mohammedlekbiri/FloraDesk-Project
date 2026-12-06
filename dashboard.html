@@ -63,7 +63,7 @@
                     <!-- Dialog Header -->
                     <div class="flex items-start justify-between gap-4 border-b border-[#E8E2D8] px-6 py-5 sm:px-8">
                         <div>
-                            <h2 class="text-2xl font-semibold tracking-tight text-[#123B2C]">
+                            <h2 class="text-2xl font-semibold tracking-tight text-[#123B2C]" id="formActionText">
                                 Add New Plant
                             </h2>
                             <p class="mt-1 text-sm text-[#626A67]">
@@ -180,13 +180,7 @@
                     <i class="fa-solid fa-chevron-right text-[0.65rem]"></i>
                     <span class="breadcrumbCurrent font-semibold text-[#123B2C]">Overview</span>
                 </nav>
-                <label class="search relative block">
-                    <i
-                        class="fa-solid fa-magnifying-glass pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-[#626A67]"></i>
-                    <input
-                        class="searchInput w-full rounded-xl border border-[#E8E2D8] bg-white py-2.5 pr-4 pl-10 text-sm placeholder:text-[#9AA19D] focus:border-[#326437] focus:ring-4 focus:ring-[#326437]/15 focus:outline-none sm:w-72"
-                        type="search" placeholder="Search plants, categories..." id="topbarSearchInput">
-                </label>
+
             </header>
 
             <!-- Hero -->
@@ -249,9 +243,10 @@
                     </div>
                     <div class="stat-card__content flex flex-col gap-0.5">
                         <h2 class="stat-card__label text-sm font-medium text-[#626A67]">Inventory Value (MAD)</h2>
-                        <p class="stat-card__value text-4xl leading-tight font-semibold tracking-tight text-[#123B2C]"
-                            id="totalMoney">86,450 <span
-                                class="stat-card__unit ml-0.5 text-base font-medium text-[#626A67]">DH</span></p>
+                        <p class="stat-card__value flex items-center gap-1">
+                            <span id="totalMoney" class="text-4xl leading-tight font-semibold tracking-tight text-[#123B2C]">0</span>
+                            <span class="stat-card__unit ml-0.5 text-base font-medium text-[#626A67] ">DH</span>
+                        </p>
                         <p class="stat-card__trend text-xs font-medium text-[#326437]">+5.4% this month</p>
                     </div>
                 </article>
@@ -282,7 +277,8 @@
                         <div class="weatherMain shrink-0">
                             <p class="weatherTemp text-6xl leading-none font-semibold tracking-tighter text-[#123B2C]"
                                 id="geoWeatherTemp">24<span
-                                    class="weatherUnit ml-0.5 text-xl font-medium text-[#626A67]" id="geoWeatherTempUnit">°C</span></p>
+                                    class="weatherUnit ml-0.5 text-xl font-medium text-[#626A67]"
+                                    id="geoWeatherTempUnit">°C</span></p>
                             <p class="weatherCondition mt-1.5 text-sm text-[#626A67]" id="geoWeatherCondition">Partly
                                 Cloudy</p>
                         </div>
@@ -292,21 +288,24 @@
                                 <i class="fa-solid fa-droplet w-4 text-center text-sm text-[#326437]"></i>
                                 <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span
                                         class="metricLabel text-sm text-[#626A67]">Humidity</span><span
-                                        class="metricValue text-sm font-semibold" id="geoWeatherHumidity">68<span id="geoWeatherHumidityUnit">%</span></span>
+                                        class="metricValue text-sm font-semibold" id="geoWeatherHumidity">68<span
+                                            id="geoWeatherHumidityUnit">%</span></span>
                                 </div>
                             </li>
                             <li class="metric flex items-center gap-2.5">
                                 <i class="fa-solid fa-wind w-4 text-center text-sm text-[#326437]"></i>
                                 <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span
                                         class="metricLabel text-sm text-[#626A67]">Wind</span><span
-                                        class="metricValue text-sm font-semibold" id="geoWeatherWind">18 <span id="geoWeatherWindSpeed">km/h</span></span>
+                                        class="metricValue text-sm font-semibold" id="geoWeatherWind">18 <span
+                                            id="geoWeatherWindSpeed">km/h</span></span>
                                 </div>
                             </li>
                             <li class="metric flex items-center gap-2.5">
                                 <i class="fa-solid fa-cloud-rain w-4 text-center text-sm text-[#326437]"></i>
                                 <div class="flex flex-1 items-center justify-between gap-2 text-[#123B2C]"><span
                                         class="metricLabel text-sm text-[#626A67]">Precipitation</span><span
-                                        class="metricValue text-sm font-semibold" id="geoWeatherRain">0 <span id="geoWeatherRainVolume">mm</span></span></div>
+                                        class="metricValue text-sm font-semibold" id="geoWeatherRain">0 <span
+                                            id="geoWeatherRainVolume">mm</span></span></div>
                             </li>
                         </ul>
                     </div>

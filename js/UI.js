@@ -10,19 +10,13 @@ import {
   geoWeatherRain,
   geoIrriAdvice
 } from "./DOM.js";
+import { getCityCoordinates, getWeatherByCoordinates } from "./API.js";
 import {
   plantarray,
   getPlantCategories,
   getPlantExposures,
   getPlantWatering,
 } from "./helper.js";
-
-function getSafeImageSrc(image) {
-  if (typeof image === "string" && image.trim() !== "") {
-    return image.trim();
-  }
-  return "images/monstera.jpg";
-}
 
 //------------ render Plant Items in the Dashboard
 
@@ -41,10 +35,10 @@ export const renderPlant = async (plantsList = null) => {
 
   const html = plants
     .map((item) => {
-      const imgSrc = getSafeImageSrc(item.image);
+
       return `
          <article class="plantCard flex flex-col overflow-hidden rounded-2xl border border-[#E8E2D8] bg-white transition hover:border-[#CFC8BA] hover:shadow-md" data-id="${item.id}">
-                        <img class="plant-card__img h-44 w-full bg-[#E9EEDF] object-cover" src="${imgSrc}" alt="image of ${item.name ?? "plant"}">
+                        <img class="plant-card__img h-44 w-full bg-[#E9EEDF] object-cover" src="${item.image ?? "../Assets/plant_placeholder/plant_img.jpg"}" alt="image of ${item.name ?? "plant"}">
                         <div class="plant-card__body relative flex flex-1 flex-col gap-2 p-4 pb-5">
                             <h3 class="plant-card__name text-lg font-semibold">${item.name ?? ""}</h3>
                             <p class="plant-card__latin -mt-1 text-sm text-[#626A67] italic">${item.scientificName ?? ""}</p>
@@ -120,18 +114,21 @@ export const renderWatering = async () => {
 
 
 ///------- render weather data 
-export const renderWeather = async ()=>{
-  let res = await getCityCoordinates("tangier")
-  const weather = await getWeatherByCoordinates(res.latitude,res.longitude)
-  const {current , current_units} = weather ;
-  console.log(current)
-  console.log(current_units);
-  geoLocation.textContent = res.country ? `${res.name}, ${res.country}` : res.name;
-  geoWeatherTemp.innerHTML = `${current.temperature_2m}<span class="weatherUnit ml-0.5 text-xl font-medium text-[#626A67]">${current_units.temperature_2m}</span>`;
-  geoWeatherHumidity.textContent = `${current.relative_humidity_2m}${current_units.relative_humidity_2m}`;
-  geoWeatherRain.textContent = `${current.precipitation} ${current_units.precipitation}`;
-  geoWeatherWind.textContent = `${current.wind_speed_10m} ${current_units.wind_speed_10m}`;
+export const renderWeather = async (city , country, weatherData, weatherUnits)=>{
+  console.log(city,country);
+  
+  console.log(weatherData, weatherUnits);
+  
+  geoLocation.textContent = city ? `${city}, ${country}` : city;
+  geoWeatherTemp.innerHTML = `${weatherData.temperature_2m}<span class="weatherUnit ml-0.5 text-xl font-medium text-[#626A67]">${weatherUnits.temperature_2m}</span>`;
+  geoWeatherHumidity.textContent = `${weatherData.relative_humidity_2m}${weatherUnits.relative_humidity_2m}`;
+  geoWeatherRain.textContent = `${weatherData.precipitation} ${weatherUnits.precipitation}`;
+  geoWeatherWind.textContent = `${weatherData.wind_speed_10m} ${weatherUnits.wind_speed_10m}`;
 
-  
-  
+}
+
+//-------- render regex errors
+
+export const renderRegexError = (input, message)=>{
+    const errorElement = document.querySelector(`#${input.id}`)
 }

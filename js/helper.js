@@ -31,7 +31,7 @@ export const getPlantCategories = async ()=>{
     try {
         const plants = await plantarray();
         const categories = []
-        console.log(plants)
+        // console.log(plants)
         for(const p of plants){
             const category = p.category?.trim()
             if(category && !categories.includes(category)){
@@ -50,7 +50,7 @@ export const getPlantExposures = async ()=>{
     try {
         const plants = await plantarray();
         const exposures = []
-        console.log(plants)
+        // console.log(plants)
         for(const p of plants){
             const exposure = p.exposition?.trim()
             if(exposure && !exposures.includes(exposure)){
@@ -69,7 +69,7 @@ export const getPlantWatering = async ()=>{
     try {
         const plants = await plantarray();
         const waterings = []
-        console.log(plants)
+        // console.log(plants)
         for(const p of plants){
             const wateringstate = p.watering?.trim()
             if(wateringstate && !waterings.includes(wateringstate)){
@@ -100,6 +100,10 @@ export const sortPlants = (plants, sortBy="") =>{
 
   if (sortBy === "price-high-low") {
     return copy.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+  }
+
+  if (sortBy === "price-low-high") {
+    return copy.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
   }
 
   return copy;
@@ -195,8 +199,16 @@ export const deleteSwal = async (itemName = "this plant") => {
   return false;
 };
 
-//--------- parse data in form entries for modify
+//-------------- regex patterns 
 
-export const getPlanData = ()=>{
+export const patterns = {
+    name: /^[\p{L}\p{M}\s'-]{2,50}$/u,
+    unitPrice: /^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/,
+    quantity: /^(0|[1-9]\d*)$/,
+    reference: /^[A-Z]{2,5}-\d{3,6}$/
+};
 
+export const validateField = (input ,pattern) =>{
+    return pattern.test
 }
+

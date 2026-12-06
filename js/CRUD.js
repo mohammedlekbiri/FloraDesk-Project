@@ -11,6 +11,7 @@ import {
   plantPricePerUnit,
   plantCategory,
   confirmAddPlant,
+  formActionText
 } from "./DOM.js";
 import { renderPlant } from "./UI.js";
 
@@ -18,7 +19,6 @@ let editID = null;
 ///-------create plant
 
 export const createPlant = async () => {
-  
   try {
     const plants = await plantarray();
 
@@ -87,6 +87,7 @@ export const modifyPlant = async (id) => {
   try {
     const plants = await plantarray();
     console.log(plants);
+    formActionText.textContent = "Modify a plant"
     const plantToModify = plants.filter((p) => {
       return p.id == id;
     });
