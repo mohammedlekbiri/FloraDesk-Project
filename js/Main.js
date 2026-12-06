@@ -1,4 +1,9 @@
-import { fetchdata, plantsPath, getCityCoordinates, getWeatherByCoordinates } from "./API.js";
+import {
+  fetchdata,
+  plantsPath,
+  getCityCoordinates,
+  getWeatherByCoordinates,
+} from "./API.js";
 import {
   dashPlantsContainer,
   heroAddPlantBtn,
@@ -18,7 +23,7 @@ import {
   totalStockUnits,
   citySearchInput,
   weatherImage,
-  geoLocation, 
+  geoLocation,
   geoWeatherTemp,
   geoWeatherTempUnit,
   geoWeatherCondition,
@@ -29,9 +34,15 @@ import {
   geoWeatherHumidityUnit,
   geoWeatherRainVolume,
   geoWeatherWindSpeed,
-  formActionText
+  formActionText,
 } from "./DOM.js";
-import { renderPlant, renderCategories, renderExposures, renderWatering, renderWeather} from "./UI.js";
+import {
+  renderPlant,
+  renderCategories,
+  renderExposures,
+  renderWatering,
+  renderWeather,
+} from "./UI.js";
 import { createPlant, deletePlant, modifyPlant } from "./CRUD.js";
 import { plantarray, createSwal, deleteSwal, sortPlants } from "./helper.js";
 import { getData } from "./LocalStorage.js";
@@ -49,22 +60,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
 //---------KPI Logic and displaying
 export const totalKPIs = async () => {
-  const plants =  await plantarray()
-console.log(plants)
+  const plants = await plantarray();
+  console.log(plants);
 
-const totalPlantType = plants.length;
-const totalPlants = plants.reduce((sum, plant)=> sum + plant.quantity, 0);
-const totalValue = plants.reduce((sum,plant)=> sum + plant.quantity * plant.price, 0)
-const criticStockItems = plants.filter((plant) => {plant.price <= 5})
-console.log(criticStockItems);
+  const totalPlantType = plants.length;
+  const totalPlants = plants.reduce((sum, plant) => sum + plant.quantity, 0);
+  const totalValue = plants.reduce(
+    (sum, plant) => sum + plant.quantity * plant.price,
+    0,
+  );
+  const criticStockItems = plants.filter((plant) => {
+    return plant.quantity <= 5;
+  });
+  console.log(criticStockItems);
 
   totalMoney.textContent = totalValue;
   totalPlantRefs.textContent = totalPlantType;
   totalStockUnits.textContent = totalPlants;
   return { totalPlantType, totalPlants, totalValue, criticStockItems };
 };
-
-
 
 //-------modify or delete plant event listeners
 dashPlantsContainer.addEventListener("click", async (e) => {
@@ -90,7 +104,7 @@ dashPlantsContainer.addEventListener("click", async (e) => {
 heroAddPlantBtn.addEventListener("click", () => {
   plantForm.reset();
   PlantDialog.showModal();
-   formActionText.textContent = "Add a new plant"
+  formActionText.textContent = "Add a new plant";
 });
 
 closeDialog.addEventListener("click", () => {
@@ -103,17 +117,14 @@ cancelDialogBtn.addEventListener("click", () => {
 //---dialog form submit
 plantForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  console.log('submit fired');
- 
+  console.log("submit fired");
 
   await createPlant();
   await totalKPIs();
   PlantDialog.close();
   createSwal();
   await renderPlant();
-  console.log('plant created')
-  
-
+  console.log("plant created");
 });
 
 ///----------- return the selected plant
@@ -137,7 +148,14 @@ const plantAction = (e) => {
 ///----------- handle the filtering function
 export function getFilteredPlants(
   plants,
-  { searchText = "", category = "", exposure = "", watering = "", stock = "", sort = "" }
+  {
+    searchText = "",
+    category = "",
+    exposure = "",
+    watering = "",
+    stock = "",
+    sort = "",
+  },
 ) {
   const query = searchText.trim().toLowerCase();
 
@@ -151,24 +169,27 @@ export function getFilteredPlants(
 
     // 2. Category filter
     if (category && category !== "all") {
-      if ((plant.category ?? "").toLowerCase() !== category.toLowerCase()) return false;
+      if ((plant.category ?? "").toLowerCase() !== category.toLowerCase())
+        return false;
     }
 
     // 3. Exposure filter
     if (exposure && exposure !== "all") {
-      if ((plant.exposition ?? "").toLowerCase() !== exposure.toLowerCase()) return false;
+      if ((plant.exposition ?? "").toLowerCase() !== exposure.toLowerCase())
+        return false;
     }
 
     // 4. Watering filter
     if (watering && watering !== "all") {
-      if ((plant.watering ?? "").toLowerCase() !== watering.toLowerCase()) return false;
+      if ((plant.watering ?? "").toLowerCase() !== watering.toLowerCase())
+        return false;
     }
 
     // 5. Stock filter
     if (stock && stock !== "all") {
       const qty = Number(plant.quantity) || 0;
-      if (stock === "instock" && qty <= 0) return false;
-      if (stock === "lowstock" && (qty <= 0 || qty > 5)) return false;
+      if (stock === "instock" && qty <= 10) return false;
+      if (stock === "lowstock" && (qty <= 0 || qty >= 10)) return false;
       if (stock === "nostock" && qty > 0) return false;
     }
 
@@ -199,7 +220,7 @@ async function updatePlantsView() {
     exposure: dashExposureFilter?.value ?? "",
     watering: dashWateringFilter?.value ?? "",
     stock: dashStockFilter?.value ?? "",
-    sort: dashSortFilter?.value ?? ""
+    sort: dashSortFilter?.value ?? "",
   });
 
   renderPlant(filtered);
@@ -207,26 +228,26 @@ async function updatePlantsView() {
 
 ///------------ weather input event listenner
 
-
-citySearchInput.addEventListener('change', async (e)=>{
+citySearchInput.addEventListener("change", async (e) => {
   const searchtext = e.target.value;
   // console.log(searchtext);
-  const coordinates = await getCityCoordinates(searchtext) ;
+  const coordinates = await getCityCoordinates(searchtext);
   // console.log(coordinates.name);
   // console.log(coordinates.country);
-  
 
   const latitude = coordinates.latitude;
   const longitude = coordinates.longitude;
- 
-  
+
   let weatherResult = await getWeatherByCoordinates(latitude, longitude);
   let weatherData = weatherResult.current;
-  let wheatherUnits = weatherResult.current_units
+  let wheatherUnits = weatherResult.current_units;
   // console.log(weatherData)
   // console.log(wheatherUnits);
-  
-   await renderWeather(coordinates.name,coordinates.country,weatherData,wheatherUnits);
 
-  
-})
+  await renderWeather(
+    coordinates.name,
+    coordinates.country,
+    weatherData,
+    wheatherUnits,
+  );
+});

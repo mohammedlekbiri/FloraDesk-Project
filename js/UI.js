@@ -8,7 +8,7 @@ import {
   geoWeatherHumidity,
   geoWeatherWind,
   geoWeatherRain,
-  geoIrriAdvice
+  geoIrriAdvice,
 } from "./DOM.js";
 import { getCityCoordinates, getWeatherByCoordinates } from "./API.js";
 import {
@@ -35,7 +35,6 @@ export const renderPlant = async (plantsList = null) => {
 
   const html = plants
     .map((item) => {
-
       return `
          <article class="plantCard flex flex-col overflow-hidden rounded-2xl border border-[#E8E2D8] bg-white transition hover:border-[#CFC8BA] hover:shadow-md" data-id="${item.id}">
                         <img class="plant-card__img h-44 w-full bg-[#E9EEDF] object-cover" src="${item.image ?? "../Assets/plant_placeholder/plant_img.jpg"}" alt="image of ${item.name ?? "plant"}">
@@ -59,8 +58,14 @@ export const renderPlant = async (plantsList = null) => {
                                     </div>
                                 </div>
                             </dl>
+                               ${
+                                 item.quantity >= 10
+                                   ? `<span class="status status--ok inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E4F1DF] px-2.5 py-0.5 text-xs font-semibold text-[#326437]"><span class="size-1.5 rounded-full bg-current"></span>In Stock</span>`
+                                   : item.quantity >= 1
+                                     ? `<span class="status status--low inline-flex w-fit items-center gap-1.5 rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-xs font-semibold text-[#92400E]"><span class="size-1.5 rounded-full bg-current"></span>Low Stock</span>`
+                                     : `<span class="status status--out inline-flex w-fit items-center gap-1.5 rounded-full bg-[#FDE8E8] px-2.5 py-0.5 text-xs font-semibold text-[#9B1C1C]"><span class="size-1.5 rounded-full bg-current"></span>Out of Stock</span>`
+                               }
 
-                            <span class="status status--ok inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E4F1DF] px-2.5 py-0.5 text-xs font-semibold text-[#326437]"><span class="size-1.5 rounded-full bg-current"></span>In Stock</span>
 
                             <div class="plantCardActions absolute right-4 bottom-4 flex gap-1.5">
                                 <button class="plantEditBtn btn-icon grid size-8 cursor-pointer place-items-center rounded-lg border border-[#E8E2D8] bg-white text-sm text-[#626A67] transition hover:border-[#326437] hover:text-[#123B2C]" type="button" aria-label="Edit" data-action="edit" data-id="${item.id}"><i class="fa-solid fa-pen-to-square"></i></button>
@@ -112,23 +117,26 @@ export const renderWatering = async () => {
   }
 };
 
+///------- render weather data
+export const renderWeather = async (
+  city,
+  country,
+  weatherData,
+  weatherUnits,
+) => {
+  console.log(city, country);
 
-///------- render weather data 
-export const renderWeather = async (city , country, weatherData, weatherUnits)=>{
-  console.log(city,country);
-  
   console.log(weatherData, weatherUnits);
-  
+
   geoLocation.textContent = city ? `${city}, ${country}` : city;
   geoWeatherTemp.innerHTML = `${weatherData.temperature_2m}<span class="weatherUnit ml-0.5 text-xl font-medium text-[#626A67]">${weatherUnits.temperature_2m}</span>`;
   geoWeatherHumidity.textContent = `${weatherData.relative_humidity_2m}${weatherUnits.relative_humidity_2m}`;
   geoWeatherRain.textContent = `${weatherData.precipitation} ${weatherUnits.precipitation}`;
   geoWeatherWind.textContent = `${weatherData.wind_speed_10m} ${weatherUnits.wind_speed_10m}`;
-
-}
+};
 
 //-------- render regex errors
 
-export const renderRegexError = (input, message)=>{
-    const errorElement = document.querySelector(`#${input.id}`)
-}
+export const renderRegexError = (input, message) => {
+  const errorElement = document.querySelector(`#${input.id}`);
+};
