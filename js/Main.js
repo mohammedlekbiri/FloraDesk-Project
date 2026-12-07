@@ -43,6 +43,7 @@ import {
   renderExposures,
   renderWatering,
   renderWeather,
+  renderCriticItems
 } from "./UI.js";
 import { createPlant, deletePlant, modifyPlant } from "./CRUD.js";
 import { plantarray, createSwal, deleteSwal, sortPlants } from "./helper.js";
@@ -57,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderExposures();
   renderWatering();
   totalKPIs();
+  renderCriticItems();
 });
 
 //---------KPI Logic and displaying
@@ -243,8 +245,8 @@ citySearchInput.addEventListener("change", async (e) => {
   let weatherResult = await getWeatherByCoordinates(latitude, longitude);
   let weatherData = weatherResult.current;
   let wheatherUnits = weatherResult.current_units;
-  // console.log(weatherData)
-  // console.log(wheatherUnits);
+  console.log(weatherData)
+  console.log(wheatherUnits);
 
   await renderWeather(
     coordinates.name,

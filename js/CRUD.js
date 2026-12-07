@@ -23,7 +23,7 @@ export const createPlant = async () => {
     const plants = await plantarray();
 
     const formData = new FormData(plantForm);
-
+    
     const plant = {
       id: `plt-${Date.now()}`,
       name: formData.get("name"),

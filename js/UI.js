@@ -9,6 +9,7 @@ import {
   geoWeatherWind,
   geoWeatherRain,
   geoIrriAdvice,
+  stockAlertContainer
 } from "./DOM.js";
 import { getCityCoordinates, getWeatherByCoordinates } from "./API.js";
 import {
@@ -17,6 +18,7 @@ import {
   getPlantExposures,
   getPlantWatering,
 } from "./helper.js";
+import { totalKPIs } from "./Main.js";
 
 //------------ render Plant Items in the Dashboard
 
@@ -59,7 +61,7 @@ export const renderPlant = async (plantsList = null) => {
                                 </div>
                             </dl>
                                ${
-                                 item.quantity >= 10
+                                 item.quantity > 10
                                    ? `<span class="status status--ok inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E4F1DF] px-2.5 py-0.5 text-xs font-semibold text-[#326437]"><span class="size-1.5 rounded-full bg-current"></span>In Stock</span>`
                                    : item.quantity >= 1
                                      ? `<span class="status status--low inline-flex w-fit items-center gap-1.5 rounded-full bg-[#FEF3C7] px-2.5 py-0.5 text-xs font-semibold text-[#92400E]"><span class="size-1.5 rounded-full bg-current"></span>Low Stock</span>`
@@ -139,4 +141,83 @@ export const renderWeather = async (
 
 export const renderRegexError = (input, message) => {
   const errorElement = document.querySelector(`#${input.id}`);
+
 };
+
+//-------- render critic stock items 
+
+export const renderCriticItems = async (items)=>{
+    const Kpis = await totalKPIs();
+    const criticItems = Kpis.criticStockItems ; 
+    console.log(criticItems);
+    
+    if(items == []){
+        stockAlertContainer.innerHTML = ` <div class="flex flex-col items-center justify-center text-center py-14 px-4">
+
+        <!-- Success Icon -->
+        <div class="flex items-center justify-center w-16 h-16 rounded-full bg-green-50 mb-4">
+            <i class="fa-solid fa-seedling text-3xl text-green-600"></i>
+        </div>
+
+        <!-- Message -->
+        <h4 class="text-lg font-semibold text-gray-800 mb-2">
+            All stocks are healthy!
+        </h4>
+
+        <p class="text-sm text-gray-500 max-w-sm leading-relaxed">
+            Great job! There are currently no plants with critical stock levels.
+            Your inventory is looking good.
+        </p>
+
+        <!-- Status -->
+        <div class="flex items-center gap-2 mt-5 px-4 py-2 rounded-full bg-green-50 border border-green-100">
+            <span class="w-2 h-2 rounded-full bg-green-500"></span>
+            <span class="text-xs font-medium text-green-700">
+                No critical items
+            </span>
+        </div>
+
+    </div>`
+    }
+
+    const html =  criticItems.map((item) => {
+       return  `
+         <li class="alert-item flex items-center gap-3.5 rounded-xl border border-[#E8E2D8] bg-white px-3 py-2.5">
+
+            <img 
+                class="alert-item__img size-11 shrink-0 rounded-lg bg-[#E9EEDF] object-cover"
+                src="${item.image ?? "../Assets/plant_placeholder/plant_img.jpg"}"
+                alt="${item.name}"
+            >
+
+            <div class="alert-item__info min-w-0 flex-1">
+                <h3 class="alert-item__name text-sm font-semibold">
+                    ${item.name}
+                </h3>
+
+                <p class="alert-item__latin text-xs text-[#626A67] italic">
+                    ${item.scientificName}
+                </p>
+            </div>
+
+            <p class="alert-item__qty text-sm whitespace-nowrap text-[#626A67]">
+                Qty:
+                <strong class="alert-item__qty-value font-semibold text-[#123B2C]">
+                    ${item.quantity} units
+                </strong>
+            </p>
+
+            <span class="badge badge--critical inline-flex items-center gap-1.5 rounded-full bg-[#FDECEA] px-2.5 py-0.5 text-xs font-semibold text-[#B42318]">
+                <span class="size-1.5 rounded-full bg-current"></span>
+                Critical
+            </span>
+
+        </li>
+    `;
+}).join("");
+
+stockAlertContainer.innerHTML = html
+
+}
+
+

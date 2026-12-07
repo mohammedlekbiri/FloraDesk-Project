@@ -214,16 +214,24 @@ export const patterns = {
 export const validateField = (value ,pattern) =>{
     return pattern.test(String(value).trim())
 }
-export const renderRegexError = (input, message)=>{
+export const renderRegexError = (input,res)=>{
+    
+    console.log(input.value)
+    console.log(res);
     
 }
 
 formInputs.forEach(input => {
     input.addEventListener('blur', (e)=>{
-        let textToTest =e.target.value
+        let errormessage = e.target.cl
+        console.log(errormessage)
+        let input =e.target ; 
+        let textToTest = input.value ;
+        // console.log(input)
         console.log(textToTest);
        const  res= validateField(textToTest,patterns.name)
-        console.log(res)
+        // console.log(res)
+         renderRegexError(input,res)
     })
 
 })
