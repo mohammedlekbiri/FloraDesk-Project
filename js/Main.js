@@ -35,6 +35,7 @@ import {
   geoWeatherRainVolume,
   geoWeatherWindSpeed,
   formActionText,
+  formInputs
 } from "./DOM.js";
 import {
   renderPlant,
@@ -125,6 +126,7 @@ plantForm.addEventListener("submit", async (e) => {
   createSwal();
   await renderPlant();
   console.log("plant created");
+   updatePlantsView();
 });
 
 ///----------- return the selected plant
@@ -189,7 +191,7 @@ export function getFilteredPlants(
     if (stock && stock !== "all") {
       const qty = Number(plant.quantity) || 0;
       if (stock === "instock" && qty <= 10) return false;
-      if (stock === "lowstock" && (qty <= 0 || qty >= 10)) return false;
+      if (stock === "lowstock" && (qty <= 0 || qty > 10)) return false;
       if (stock === "nostock" && qty > 0) return false;
     }
 
@@ -211,7 +213,7 @@ dashFilters.addEventListener("input", () => {
   updatePlantsView();
 });
 
-async function updatePlantsView() {
+export async function updatePlantsView() {
   const plants = await plantarray();
 
   const filtered = getFilteredPlants(plants, {
@@ -251,3 +253,12 @@ citySearchInput.addEventListener("change", async (e) => {
     wheatherUnits,
   );
 });
+
+
+//-------- form inputs event listenner for regex 
+
+formInputs.forEach(input => {
+  
+
+});
+// console.log(formInputs)

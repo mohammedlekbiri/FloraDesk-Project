@@ -1,6 +1,8 @@
 import Swal from "https://cdn.jsdelivr.net/npm/sweetalert2@11/+esm"
 import { fetchdata, plantsPath } from "./API.js";
 import { saveData, getData, resetData } from "./LocalStorage.js";
+import { formInputs } from "./DOM.js";
+
 
 ///---------get the updated plants data or initialize it in Local Storage
 
@@ -98,13 +100,14 @@ export const sortPlants = (plants, sortBy="") =>{
     return copy.sort((a, b) => (b.name ?? "").localeCompare(a.name ?? ""));
   }
 
-  if (sortBy === "price-high-low") {
+  if (sortBy === "H-L") {
     return copy.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
   }
 
-  if (sortBy === "price-low-high") {
+  if (sortBy === "L-H") {
     return copy.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
   }
+  
 
   return copy;
 }
@@ -202,13 +205,25 @@ export const deleteSwal = async (itemName = "this plant") => {
 //-------------- regex patterns 
 
 export const patterns = {
-    name: /^[\p{L}\p{M}\s'-]{2,50}$/u,
-    unitPrice: /^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/,
-    quantity: /^(0|[1-9]\d*)$/,
-    reference: /^[A-Z]{2,5}-\d{3,6}$/
+  name: /^[\p{L}\p{M}\s'-]{2,50}$/u,
+  scientificName : /^[\p{L}\p{M}\s'-]{2,50}$/u,
+  price: /^\d+(\.\d{1,2})?$/,
+  quantity: /^\d+$/
 };
 
-export const validateField = (input ,pattern) =>{
-    return pattern.test
+export const validateField = (value ,pattern) =>{
+    return pattern.test(String(value).trim())
+}
+export const renderRegexError = (input, message)=>{
+    
 }
 
+formInputs.forEach(input => {
+    input.addEventListener('blur', (e)=>{
+        let textToTest =e.target.value
+        console.log(textToTest);
+       const  res= validateField(textToTest,patterns.name)
+        console.log(res)
+    })
+
+})

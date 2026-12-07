@@ -77,22 +77,28 @@
                     </div>
 
                     <!-- Form Fields -->
-                    <div class="grid grid-cols-1 gap-5 px-6 py-6 sm:grid-cols-2 sm:px-8">
+                    <div class="grid grid-cols-1 gap-5 px-6 py-6 sm:grid-cols-2 sm:px-8" id="formInputContainer">
 
                         <!-- Name & Scientific Name -->
                         <div class="flex flex-col gap-2">
                             <label for="plantName" class="text-sm font-semibold text-[#123B2C]">Plant Name *</label>
-                            <input type="text" id="plantName" name="name" placeholder="e.g., Pétunia Retombant" required
+                            <div>
+                                <input type="text" id="plantName" name="name" placeholder="e.g., Pétunia Retombant" required
                                 class="w-full rounded-xl border border-[#E8E2D8] bg-white px-4 py-3 text-sm text-[#123B2C] outline-none transition placeholder:text-[#9AA19D] focus:border-[#326437] focus:ring-4 focus:ring-[#326437]/15">
+                                <small id="">Please enter a valid value</small>
+                            </div>
                         </div>
 
                         <div class="flex flex-col gap-2">
                             <label for="scientificName" class="text-sm font-semibold text-[#123B2C]">Scientific Name
-                                *</label>
-                            <input type="text" id="scientificName" name="scientificName"
+                                *</label>     
+                             <div class="">
+                                <input type="text" id="scientificName" name="scientificName"
                                 placeholder="e.g., Petunia hybrida" required
                                 class="w-full rounded-xl border border-[#E8E2D8] bg-white px-4 py-3 text-sm text-[#123B2C] outline-none transition placeholder:text-[#9AA19D] focus:border-[#326437] focus:ring-4 focus:ring-[#326437]/15">
-                        </div>
+                                <small id="">Please enter a valid value</small>
+                            </div>
+                            </div>
 
                         <!-- Category & Exposure -->
                         <div class="flex flex-col gap-2">
@@ -133,19 +139,21 @@
                         <div class="flex flex-col gap-2">
                             <label for="quantity" class="text-sm font-semibold text-[#123B2C]">Quantity in Stock
                                 *</label>
-                            <input type="number" id="quantity" name="quantity" min="0" step="1" placeholder="e.g., 50"
+                            <div class="flex flex-col p-0 gap-0.5"><input type="number" id="quantity" name="quantity" min="0" step="1" placeholder="e.g., 50"
                                 required
                                 class="w-full rounded-xl border border-[#E8E2D8] bg-white px-4 py-3 text-sm text-[#123B2C] outline-none transition placeholder:text-[#9AA19D] focus:border-[#326437] focus:ring-4 focus:ring-[#326437]/15">
-                        </div>
+                                <small id="">Please enter a valid value</small></div>
+                            </div>
 
                         <!-- Price & Image -->
                         <div class="flex flex-col gap-2">
                             <label for="pricePerUnit" class="text-sm font-semibold text-[#123B2C]">Price / Unit (DH)
                                 *</label>
-                            <input type="number" id="pricePerUnit" name="price" min="0" step="0.01"
+                            <input type="number" id="pricePerUnit" name="price" min="0.01" step="0.01"
                                 placeholder="e.g., 81" required
                                 class="w-full rounded-xl border border-[#E8E2D8] bg-white px-4 py-3 text-sm text-[#123B2C] outline-none transition placeholder:text-[#9AA19D] focus:border-[#326437] focus:ring-4 focus:ring-[#326437]/15">
-                        </div>
+                                <small id="">Please enter a valid value</small>
+                            </div>
 
                         <div class="flex flex-col gap-2">
                             <label for="plantImage" class="text-sm font-semibold text-[#123B2C]">
@@ -393,7 +401,7 @@
                             <option value="a-z">Sort by: Name A-Z</option>
                             <option value="z-a">Sort by: Name Z-A</option>
                             <option value="L-H">Sort by: Price Low to High</option>
-                            <option value="price-high-low">Sort by: Price High to Low</option>
+                            <option value="H-L">Sort by: Price High to Low</option>
                         </select>
                     </div>
                 </header>

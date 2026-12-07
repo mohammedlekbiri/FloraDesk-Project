@@ -14,7 +14,7 @@ import {
   formActionText
 } from "./DOM.js";
 import { renderPlant } from "./UI.js";
-
+import { updatePlantsView } from "./Main.js";
 let editID = null;
 ///-------create plant
 
@@ -54,6 +54,7 @@ export const createPlant = async () => {
   } catch (error) {
     console.error(error.message + error.stack);
   }
+ 
 };
 
 ///-------delete plant
